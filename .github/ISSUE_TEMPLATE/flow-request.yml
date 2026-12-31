@@ -1,12 +1,12 @@
-name: Request a flow
-description: Suggest a new multi-agent workflow to add as a .dockazor-flow file
-title: "[Flow request]: "
-labels: ["flow-request"]
+name: Request a flow or automation preset
+description: Suggest a new Dockazor Flow (.dockazor-flow) or Automation preset
+title: "[Preset request]: "
+labels: ["preset-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        This repository is only for `.dockazor-flow` workflow files—not for Dockazor app issues or feature requests. For anything about the Dockazor desktop app, please write to us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
+        This repository is only for Dockazor **Flows** and **Automations** presets—not for Dockazor app issues or feature requests. For anything about the Dockazor desktop app, please write to us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
   - type: textarea
     id: task
     attributes:

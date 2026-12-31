@@ -455,9 +455,146 @@ function renderSvg(flow, themeName) {
 	return parts.join('\n');
 }
 
+function parseAutomationMd(raw) {
+	const name = /^# (.+)$/m.exec(raw)?.[1]?.trim() ?? 'Automation';
+	const field = (label) => {
+		const m = new RegExp(`^- \\*\\*${label}:\\*\\*\\s*(.+)$`, 'm').exec(raw);
+		return m ? m[1].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim() : '';
+	};
+	return {
+		name,
+		trigger: field('Trigger'),
+		guards: field('Guards'),
+		runs: field('Runs'),
+		mode: field('Mode')
+	};
+}
+
+function renderAutomationSvg(auto, themeName) {
+	const t = THEMES[themeName];
+	const PAD_X = 24;
+	const PAD_Y = 22;
+	const GAP_X = 26;
+	const CARD_H = 54;
+	const END_H = 26;
+
+	const split = (val) => {
+		const idx = val.indexOf('·');
+		if (idx === -1) return [val.trim(), ''];
+		return [val.slice(0, idx).trim(), val.slice(idx + 1).trim()];
+	};
+
+	const [trigTitle, trigSub] = split(auto.trigger);
+	const [runsKind, runsName] = split(auto.runs);
+	const cards = [
+		{ title: trigTitle, sub: trigSub || 'Trigger', tag: 'Trigger', accent: 'accent' },
+		{ title: auto.guards, sub: 'Before start', tag: 'Guards', accent: 'neutral' },
+		{ title: runsName || runsKind, sub: runsKind ? `${runsKind} run` : 'Action', tag: runsKind || 'Run', accent: 'neutral' }
+	];
+
+	const boxes = cards.map((c) => {
+		const tagW = textW(c.tag, 6.6) + 16;
+		const leftW = Math.max(textW(c.title, 7.9), textW(c.sub, 6.6));
+		const w = Math.max(176, Math.min(340, leftW + tagW + 44));
+		return { ...c, tagW, w, h: CARD_H };
+	});
+
+	const modeLabel = auto.mode || 'New worktree';
+	const modeW = Math.max(96, textW(modeLabel, 6.8) + 24);
+
+	let cursorX = PAD_X;
+	const centerY = PAD_Y + CARD_H / 2;
+	for (const b of boxes) {
+		b.x = cursorX;
+		b.y = PAD_Y;
+		cursorX += b.w + GAP_X;
+	}
+	const endX = cursorX;
+	const endY = centerY - END_H / 2;
+	const totalW = endX + modeW + PAD_X;
+	const totalH = PAD_Y * 2 + CARD_H;
+
+	const fontSans = `-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif`;
+	const patId = `adots-${themeName}`;
+	const parts = [];
+
+	parts.push(
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" height="${totalH}" role="img" aria-label="${esc(auto.name)} automation diagram">`
+	);
+	parts.push(`<title>${esc(auto.name)}</title>`);
+	parts.push(
+		`<defs>
+  <pattern id="${patId}" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="0.9" fill="${t.dot}"/>
+  </pattern>
+  <marker id="arr-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="${t.grey3}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>`
+	);
+	parts.push(
+		`<rect x="0.5" y="0.5" width="${totalW - 1}" height="${totalH - 1}" rx="14" fill="${t.bg}" stroke="${t.frame}"/>`
+	);
+	parts.push(
+		`<rect x="1" y="1" width="${totalW - 2}" height="${totalH - 2}" rx="13.5" fill="url(#${patId})"/>`
+	);
+
+	for (let i = 0; i < boxes.length; i++) {
+		const a = boxes[i];
+		const nextX = i < boxes.length - 1 ? boxes[i + 1].x : endX;
+		parts.push(
+			`<line x1="${a.x + a.w + 1}" y1="${centerY}" x2="${nextX - 2}" y2="${centerY}" stroke="${t.grey3}" stroke-width="1.5" marker-end="url(#arr-fwd)"/>`
+		);
+	}
+
+	for (const b of boxes) {
+		const isTrig = b.accent === 'accent';
+		const fill = isTrig ? t.accentTint : t.elevated;
+		const stroke = isTrig ? t.accent : t.hairlineStrong;
+		const tagColor = isTrig ? t.accent : t.text2;
+		const tagStroke = isTrig ? t.accent : t.hairlineStrong;
+
+		parts.push(
+			`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="0.75"/>`
+		);
+		parts.push(
+			`<text x="${b.x + 12}" y="${b.y + 23}" font-family="${fontSans}" font-size="13" font-weight="600" fill="${t.text1}">${esc(b.title)}</text>`
+		);
+		parts.push(
+			`<text x="${b.x + 12}" y="${b.y + 40}" font-family="${fontSans}" font-size="11.5" font-weight="400" fill="${t.text2}">${esc(b.sub)}</text>`
+		);
+		const tx = b.x + b.w - b.tagW - 10;
+		const ty = b.y + (b.h - 19) / 2;
+		parts.push(
+			`<rect x="${tx}" y="${ty}" width="${b.tagW}" height="19" rx="6" fill="none" stroke="${tagStroke}" stroke-width="0.75" opacity="${isTrig ? '0.7' : '1'}"/>`
+		);
+		parts.push(
+			`<text x="${tx + b.tagW / 2}" y="${ty + 13}" text-anchor="middle" font-family="${fontSans}" font-size="10.5" font-weight="500" fill="${tagColor}">${esc(b.tag)}</text>`
+		);
+	}
+
+	const isReview = modeLabel.toLowerCase().includes('review');
+	parts.push(
+		`<rect x="${endX}" y="${endY}" width="${modeW}" height="${END_H}" rx="13" fill="${isReview ? t.warnTint : t.elevated}" stroke="${isReview ? t.warn : t.hairlineStrong}" stroke-width="0.75"/>`
+	);
+	parts.push(
+		`<text x="${endX + modeW / 2}" y="${endY + 16.5}" text-anchor="middle" font-family="${fontSans}" font-size="11.5" font-weight="500" fill="${isReview ? t.warn : t.text2}">${esc(modeLabel)}</text>`
+	);
+
+	parts.push('</svg>\n');
+	return parts.join('\n');
+}
+
 const checkOnly = process.argv.includes('--check');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const flowFiles = walk(path.join(root, 'flows'));
+const autoDir = path.join(root, 'automations');
+const autoFiles = existsSync(autoDir)
+	? readdirSync(autoDir)
+			.filter((f) => f.endsWith('.md'))
+			.sort()
+			.map((f) => path.join(autoDir, f))
+	: [];
 const outDir = path.join(root, 'diagrams');
 if (!checkOnly) mkdirSync(outDir, { recursive: true });
 
@@ -482,12 +619,30 @@ for (const file of flowFiles) {
 	}
 }
 
+for (const file of autoFiles) {
+	const slug = path.basename(file, '.md');
+	const auto = parseAutomationMd(readFileSync(file, 'utf8'));
+	for (const theme of ['light', 'dark']) {
+		const target = path.join(outDir, `automation-${slug}-${theme}.svg`);
+		const svg = renderAutomationSvg(auto, theme);
+		if (checkOnly) {
+			if (!existsSync(target) || readFileSync(target, 'utf8') !== svg) {
+				console.error(`STALE ${path.relative(root, target)}`);
+				stale += 1;
+			}
+		} else {
+			writeFileSync(target, svg, 'utf8');
+			generated += 1;
+		}
+	}
+}
+
 if (checkOnly) {
 	if (stale > 0) {
 		console.error(`\n${stale} diagram(s) out of date. Run: node scripts/render-diagrams.mjs`);
 		process.exit(1);
 	}
-	console.log(`All ${flowFiles.length * 2} flow diagrams are up to date.`);
+	console.log(`All ${(flowFiles.length + autoFiles.length) * 2} diagrams are up to date.`);
 } else {
 	console.log(`Generated ${generated} SVG diagrams in diagrams/.`);
 }

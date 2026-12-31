@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Standalone validator for `.dockazor-flow` files in github.com/dockazor/agent-flows.
+// Standalone validator for `.dockazor-flow` files in github.com/dockazor/agent-presets.
 // Checks header, canonical structure, step IDs, way-back bounds/ordering,
 // forbidden fields, secret-like tokens, hidden Unicode characters, and file size.
 import { readdirSync, readFileSync, statSync } from 'node:fs';

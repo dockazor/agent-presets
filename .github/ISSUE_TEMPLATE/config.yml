@@ -4,7 +4,7 @@ contact_links:
     url: https://www.dockazor.com/contact/
     about: We handle Dockazor desktop app questions, issues, and security reports privately—please use our contact page instead of GitHub Issues.
   - name: Share a custom flow or agent pairing (Discussions)
-    url: https://github.com/dockazor/agent-flows/discussions
+    url: https://github.com/dockazor/agent-presets/discussions
     about: Show how you pair agents or share a .dockazor-flow snippet with other developers.
   - name: Dockazor Flows documentation
     url: https://www.dockazor.com/docs/flows/

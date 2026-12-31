@@ -1,12 +1,12 @@
-name: Suggest a flow edit
-description: Propose clearer wording, better steps, or a diagram fix for a flow in this repo
-title: "[Flow edit]: "
-labels: ["flow-edit"]
+name: Suggest a preset edit
+description: Propose clearer wording, better steps, or a diagram fix for a Flow or Automation in this repo
+title: "[Preset edit]: "
+labels: ["preset-edit"]
 body:
   - type: markdown
     attributes:
       value: |
-        This repository is only for `.dockazor-flow` workflow files—not for Dockazor app bug reports. For anything about the Dockazor desktop app itself, please contact us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
+        This repository is only for Dockazor **Flows** and **Automations** presets—not for Dockazor app bug reports. For anything about the Dockazor desktop app itself, please contact us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
   - type: input
     id: flow
     attributes:
