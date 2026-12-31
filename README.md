@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](./LICENSE)
 
 This repository holds two kinds of Dockazor presets under one roof:
-- **Flows (`.dockazor-flow`):** plain-Markdown multi-step pipelines — agent steps, side-by-side parallel reviews, commands, human checkpoints, and bounded way-back loops.
+- **Flows (`.dockazor-flow`):** 13 built-in flows (from idea to release) plus community flows to import when you need them — agent steps, side-by-side parallel reviews, commands, human checkpoints, and bounded way-back loops.
 - **Automations (`automations/`):** schedules and triggers (quiet repo, new commits, GitHub PR/label/CI) with built-in working hours, usage-limit caps, and a fresh git worktree per editing run.
 
 Every preset works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, or any CLI — using your own sign-ins and no account. Choose an agent for each step when you run the flow.
@@ -19,7 +19,7 @@ brew install --cask dockazor/tap/dockazor
 
 Import any `.dockazor-flow` via **File → Import Flow…** in Dockazor · [Browse on dockazor.com](https://www.dockazor.com/presets/flows/) · [Flow Format Spec](./SPEC.md) · [Contribute](./CONTRIBUTING.md)
 
-**Jump to:** [Automations](#automations) · [Decide what to build](#decide-what-to-build) · [Build & fix](#build--fix) · [Check & release](#check--release)
+**Jump to:** [Automations](#automations) · [Decide what to build](#decide-what-to-build) · [Build & fix](#build--fix) · [Check & release](#check--release) · [Community flows](#community-flows)
 
 ---
 
@@ -35,11 +35,11 @@ Run parallel auth and input-safety audits overnight only when usage stays below 
 After 30 quiet minutes during working hours, add deterministic tests in a fresh worktree.
 <a href="./automations/idle-test-coverage.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/automation-idle-test-coverage-dark.svg"><img alt="Idle test coverage automation diagram" src="./diagrams/automation-idle-test-coverage-light.svg"></picture></a>
 
-### CI failure diagnosis &nbsp; <sub>[Setup guide](./automations/ci-failure-diagnosis.md)</sub>
+### CI failure diagnosis &nbsp; <sub>[Setup guide](./automations/ci-failure-diagnosis.md) · pairs with [CI failure fix](./flows/community/ci-failure-fix.dockazor-flow)</sub>
 When a GitHub CI check fails, diagnose the exact root cause in Review Only mode without touching files.
 <a href="./automations/ci-failure-diagnosis.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/automation-ci-failure-diagnosis-dark.svg"><img alt="CI failure diagnosis automation diagram" src="./diagrams/automation-ci-failure-diagnosis-light.svg"></picture></a>
 
-### Commit API contract check &nbsp; <sub>[Setup guide](./automations/commit-api-contract-check.md) · runs [API contract sync](./flows/community/api-contract-sync.dockazor-flow)</sub>
+### Commit API contract check &nbsp; <sub>[Setup guide](./automations/commit-api-contract-check.md) · runs [Review changes](./flows/official/review-changes.dockazor-flow)</sub>
 On new commits, check server routes, client types, tests, and docs for drift in a new worktree.
 <a href="./automations/commit-api-contract-check.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/automation-commit-api-contract-check-dark.svg"><img alt="Commit API contract check automation diagram" src="./diagrams/automation-commit-api-contract-check-light.svg"></picture></a>
 
@@ -55,8 +55,8 @@ On pull requests, run parallel intent, correctness, and security reviews in Revi
 When an issue gets labeled, trace affected files and summarize repro steps in Review Only mode.
 <a href="./automations/issue-label-triage.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/automation-issue-label-triage-dark.svg"><img alt="Issue label triage automation diagram" src="./diagrams/automation-issue-label-triage-light.svg"></picture></a>
 
-### Commit release-notes digest &nbsp; <sub>[Setup guide](./automations/commit-release-notes-digest.md) · runs [Changelog from commits](./flows/community/changelog-from-commits.dockazor-flow)</sub>
-On new commits to main, draft fact-checked user-visible release notes without editing files.
+### Commit release-notes digest &nbsp; <sub>[Setup guide](./automations/commit-release-notes-digest.md) · runs [Prepare a release](./flows/official/prepare-a-release.dockazor-flow)</sub>
+On new commits to main, prepare check results, rollout notes, and user-visible release notes without editing files.
 <a href="./automations/commit-release-notes-digest.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/automation-commit-release-notes-digest-dark.svg"><img alt="Commit release-notes digest automation diagram" src="./diagrams/automation-commit-release-notes-digest-light.svg"></picture></a>
 
 ---
@@ -79,14 +79,6 @@ Give it a technical or product question; get one recommendation with its evidenc
 Give it files or a connected feedback tool; get the top five problems ranked with exact quotes.
 <a href="./flows/official/turn-feedback-into-priorities.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/turn-feedback-into-priorities-dark.svg"><img alt="Turn feedback into priorities flow diagram" src="./diagrams/turn-feedback-into-priorities-light.svg"></picture></a>
 
-### Spike and design doc &nbsp; <sub>community · [View file](./flows/community/spike-and-design-doc.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/spike-and-design-doc.dockazor-flow)</sub>
-Frame constraints, explore minimalist vs. clean-slate approaches in parallel, compare tradeoffs, then write the plan.
-<a href="./flows/community/spike-and-design-doc.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/spike-and-design-doc-dark.svg"><img alt="Spike and design doc flow diagram" src="./diagrams/spike-and-design-doc-light.svg"></picture></a>
-
-### Repo architecture brief &nbsp; <sub>community · `goal: optional` · [View file](./flows/community/repo-architecture-brief.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/repo-architecture-brief.dockazor-flow)</sub>
-Read-only onboarding map: scope the repo, explore modules and data flow side by side, and summarize in one page.
-<a href="./flows/community/repo-architecture-brief.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/repo-architecture-brief-dark.svg"><img alt="Repo architecture brief flow diagram" src="./diagrams/repo-architecture-brief-light.svg"></picture></a>
-
 ---
 
 ## Build & fix
@@ -106,42 +98,6 @@ Make that exact change and nothing else, then review the commits and affected te
 ### Clean up old code &nbsp; <sub>built into Dockazor · finishes on its own · [View file](./flows/official/clean-up-old-code.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/official/clean-up-old-code.dockazor-flow)</sub>
 Pin today’s behavior with tests, simplify in small commits, and prove behavior stayed identical.
 <a href="./flows/official/clean-up-old-code.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/clean-up-old-code-dark.svg"><img alt="Clean up old code flow diagram" src="./diagrams/clean-up-old-code-light.svg"></picture></a>
-
-### Cross-provider PR gauntlet &nbsp; <sub>community · [View file](./flows/community/cross-provider-pr-gauntlet.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/cross-provider-pr-gauntlet.dockazor-flow)</sub>
-Plan, build, then run independent correctness and security reviews side by side before sign-off.
-<a href="./flows/community/cross-provider-pr-gauntlet.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/cross-provider-pr-gauntlet-dark.svg"><img alt="Cross-provider PR gauntlet flow diagram" src="./diagrams/cross-provider-pr-gauntlet-light.svg"></picture></a>
-
-### TDD red-green-refactor &nbsp; <sub>community · [View file](./flows/community/tdd-red-green-refactor.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/tdd-red-green-refactor.dockazor-flow)</sub>
-Write failing tests first, confirm the spec, implement minimally, refactor cleanly, and audit assertions.
-<a href="./flows/community/tdd-red-green-refactor.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/tdd-red-green-refactor-dark.svg"><img alt="TDD red-green-refactor flow diagram" src="./diagrams/tdd-red-green-refactor-light.svg"></picture></a>
-
-### Flaky test hunt &nbsp; <sub>community · [View file](./flows/community/flaky-test-hunt.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/flaky-test-hunt.dockazor-flow)</sub>
-Isolate real nondeterminism, fix deterministically without sleeps or retries, and stress-verify across repeated runs.
-<a href="./flows/community/flaky-test-hunt.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/flaky-test-hunt-dark.svg"><img alt="Flaky test hunt flow diagram" src="./diagrams/flaky-test-hunt-light.svg"></picture></a>
-
-### Incident root cause &nbsp; <sub>community · [View file](./flows/community/incident-root-cause.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/incident-root-cause.dockazor-flow)</sub>
-Isolate root cause, ship minimal hotfix with regression test, check blast radius, and draft a blameless post-mortem.
-<a href="./flows/community/incident-root-cause.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/incident-root-cause-dark.svg"><img alt="Incident root cause flow diagram" src="./diagrams/incident-root-cause-light.svg"></picture></a>
-
-### Legacy module migration &nbsp; <sub>community · [View file](./flows/community/legacy-module-migration.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/legacy-module-migration.dockazor-flow)</sub>
-Lock down existing behavior, migrate incrementally, then run parallel parity and caller-cleanup reviews.
-<a href="./flows/community/legacy-module-migration.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/legacy-module-migration-dark.svg"><img alt="Legacy module migration flow diagram" src="./diagrams/legacy-module-migration-light.svg"></picture></a>
-
-### Database migration check &nbsp; <sub>community · [View file](./flows/community/database-migration-check.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/database-migration-check.dockazor-flow)</sub>
-Plan table lock impact and rollback steps, approve deploy ordering, implement with tests, and review migration safety.
-<a href="./flows/community/database-migration-check.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/database-migration-check-dark.svg"><img alt="Database migration check flow diagram" src="./diagrams/database-migration-check-light.svg"></picture></a>
-
-### Dead code cleanup &nbsp; <sub>community · `goal: optional` · [View file](./flows/community/dead-code-cleanup.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dead-code-cleanup.dockazor-flow)</sub>
-Inventory verified unused code with proof, approve deletions, remove cleanly, and verify no caller broke.
-<a href="./flows/community/dead-code-cleanup.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/dead-code-cleanup-dark.svg"><img alt="Dead code cleanup flow diagram" src="./diagrams/dead-code-cleanup-light.svg"></picture></a>
-
-### Error message polish &nbsp; <sub>community · `goal: optional` · [View file](./flows/community/error-message-polish.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/error-message-polish.dockazor-flow)</sub>
-Audit user-facing error paths for leaked internals or dead ends, rewrite with clear next steps, and review copy.
-<a href="./flows/community/error-message-polish.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/error-message-polish-dark.svg"><img alt="Error message polish flow diagram" src="./diagrams/error-message-polish-light.svg"></picture></a>
-
-### UI state completeness &nbsp; <sub>community · [View file](./flows/community/ui-state-completeness.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/ui-state-completeness.dockazor-flow)</sub>
-Audit loading, empty, error, keyboard, dark-mode, and narrow states, implement missing states, and verify recovery.
-<a href="./flows/community/ui-state-completeness.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/ui-state-completeness-dark.svg"><img alt="UI state completeness flow diagram" src="./diagrams/ui-state-completeness-light.svg"></picture></a>
 
 ---
 
@@ -167,21 +123,43 @@ Write the guide from the current code, then follow it cold as a first-time reade
 Run checks, plan rollout and rollback, and write release notes in parallel for an evidence-backed Go or Hold call.
 <a href="./flows/official/prepare-a-release.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/prepare-a-release-dark.svg"><img alt="Prepare a release flow diagram" src="./diagrams/prepare-a-release-light.svg"></picture></a>
 
-### Security audit &nbsp; <sub>community · `goal: optional` · [View file](./flows/community/security-audit.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/security-audit.dockazor-flow)</sub>
-Read-only attack-surface map, parallel auth and input-safety audits, and verified severity-ranked triage.
+---
+
+## Community flows
+
+Extra flows for specific jobs, to import when you need them. Open a pull request to propose more.
+
+### Security audit &nbsp; <sub>asks you once · `goal: optional` · [View file](./flows/community/security-audit.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/security-audit.dockazor-flow)</sub>
+Give it nothing or an area to check; get confirmed security problems ranked worst first.
 <a href="./flows/community/security-audit.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/security-audit-dark.svg"><img alt="Security audit flow diagram" src="./diagrams/security-audit-light.svg"></picture></a>
 
-### PR review triage &nbsp; <sub>community · [View file](./flows/community/pr-review-triage.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/pr-review-triage.dockazor-flow)</sub>
-Group review comments into must-fix vs. push-back, apply approved fixes, draft replies, and verify nothing was missed.
-<a href="./flows/community/pr-review-triage.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/pr-review-triage-dark.svg"><img alt="PR review triage flow diagram" src="./diagrams/pr-review-triage-light.svg"></picture></a>
+### CI failure fix &nbsp; <sub>finishes on its own · [View file](./flows/community/ci-failure-fix.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/ci-failure-fix.dockazor-flow)</sub>
+Give it a failed check or log; get the build fixed at its cause and verified locally.
+<a href="./flows/community/ci-failure-fix.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/ci-failure-fix-dark.svg"><img alt="CI failure fix flow diagram" src="./diagrams/ci-failure-fix-light.svg"></picture></a>
 
-### API contract sync &nbsp; <sub>community · [View file](./flows/community/api-contract-sync.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/api-contract-sync.dockazor-flow)</sub>
-Audit route and schema drift, align server, client types, tests, and docs together, then verify full parity.
-<a href="./flows/community/api-contract-sync.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/api-contract-sync-dark.svg"><img alt="API contract sync flow diagram" src="./diagrams/api-contract-sync-light.svg"></picture></a>
+### Dead code cleanup &nbsp; <sub>asks you 2 times · `goal: optional` · [View file](./flows/community/dead-code-cleanup.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dead-code-cleanup.dockazor-flow)</sub>
+Give it nothing or an area to clean; get unused code removed after you approve the list.
+<a href="./flows/community/dead-code-cleanup.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/dead-code-cleanup-dark.svg"><img alt="Dead code cleanup flow diagram" src="./diagrams/dead-code-cleanup-light.svg"></picture></a>
 
-### Changelog from commits &nbsp; <sub>community · `goal: optional` · [View file](./flows/community/changelog-from-commits.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/changelog-from-commits.dockazor-flow)</sub>
-Group user-visible changes from a commit range, fact-check every bullet against the real diff, and approve.
-<a href="./flows/community/changelog-from-commits.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/changelog-from-commits-dark.svg"><img alt="Changelog from commits flow diagram" src="./diagrams/changelog-from-commits-light.svg"></picture></a>
+### Repo architecture brief &nbsp; <sub>asks you once · `goal: optional` · [View file](./flows/community/repo-architecture-brief.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/repo-architecture-brief.dockazor-flow)</sub>
+Give it nothing or what you want to understand; get a one-page map of the codebase.
+<a href="./flows/community/repo-architecture-brief.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/repo-architecture-brief-dark.svg"><img alt="Repo architecture brief flow diagram" src="./diagrams/repo-architecture-brief-light.svg"></picture></a>
+
+### Legacy module migration &nbsp; <sub>asks you 2 times · [View file](./flows/community/legacy-module-migration.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/legacy-module-migration.dockazor-flow)</sub>
+Give it the old module and what replaces it; get the module moved with the same behavior.
+<a href="./flows/community/legacy-module-migration.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/legacy-module-migration-dark.svg"><img alt="Legacy module migration flow diagram" src="./diagrams/legacy-module-migration-light.svg"></picture></a>
+
+### TDD red-green-refactor &nbsp; <sub>asks you 2 times · [View file](./flows/community/tdd-red-green-refactor.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/tdd-red-green-refactor.dockazor-flow)</sub>
+Give it the behavior you want; get working code built from tests you approved.
+<a href="./flows/community/tdd-red-green-refactor.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/tdd-red-green-refactor-dark.svg"><img alt="TDD red-green-refactor flow diagram" src="./diagrams/tdd-red-green-refactor-light.svg"></picture></a>
+
+### Dependency upgrade &nbsp; <sub>asks you 2 times · [View file](./flows/community/dependency-upgrade.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dependency-upgrade.dockazor-flow)</sub>
+Give it the dependency and version; get the upgrade with everything that uses it checked.
+<a href="./flows/community/dependency-upgrade.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/dependency-upgrade-dark.svg"><img alt="Dependency upgrade flow diagram" src="./diagrams/dependency-upgrade-light.svg"></picture></a>
+
+### Flaky test hunt &nbsp; <sub>asks you 2 times · [View file](./flows/community/flaky-test-hunt.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/flaky-test-hunt.dockazor-flow)</sub>
+Give it the test that fails sometimes; get a stable test run repeatedly to prove it.
+<a href="./flows/community/flaky-test-hunt.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/flaky-test-hunt-dark.svg"><img alt="Flaky test hunt flow diagram" src="./diagrams/flaky-test-hunt-light.svg"></picture></a>
 
 ---
 
