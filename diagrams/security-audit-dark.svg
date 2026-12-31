@@ -1,37 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 182" width="886" height="182" role="img" aria-label="Security audit flow diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 228" width="1309" height="228" role="img" aria-label="Security audit flow diagram">
 <title>Security audit</title>
 <defs>
-  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#7c7d85"/>
+  <pattern id="dots-dark" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="0.9" fill="#333438"/>
+  </pattern>
+  <marker id="arr-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#94969f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#ff9a4d"/>
+  <marker id="arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#84b2e7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#e5bd78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect x="0.5" y="0.5" width="885" height="181" rx="12" fill="#111215" stroke="#2d2e33"/>
-<line x1="193" y1="78" x2="216" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="432" y1="78" x2="455" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="648" y1="78" x2="671" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<path d="M 768 106 L 768 150 Q 768 158 760 158 L 332.5 158 Q 324.5 158 324.5 150 L 324.5 140" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
-<rect x="511.25" y="149.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
-<text x="546.25" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 1</text>
-<rect x="24" y="51" width="167" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
-<circle cx="37" cy="67" r="2.75" fill="#5aa9ff"/>
-<text x="45" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
-<text x="36" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Map attack surface</text>
-<rect x="219" y="20" width="211" height="116" rx="10" fill="#151c28" stroke="#2b4366" stroke-dasharray="4 3"/>
-<circle cx="232" cy="35" r="3" fill="#5aa9ff"/><circle cx="239" cy="35" r="3" fill="#5aa9ff" opacity="0.5"/>
-<text x="248" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#5aa9ff">Independent audits</text>
-<rect x="229" y="50" width="191" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
-<text x="324.5" y="71" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Access &amp; auth boundaries</text>
-<rect x="229" y="92" width="191" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
-<text x="324.5" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Input &amp; execution safety</text>
-<rect x="458" y="51" width="188" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
-<circle cx="471" cy="67" r="2.75" fill="#5aa9ff"/>
-<text x="479" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
-<text x="470" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Verify and rank findings</text>
-<rect x="674" y="51" width="188" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
-<circle cx="687" cy="67" r="2.75" fill="#f29a0e"/>
-<text x="695" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
-<text x="686" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Review security report</text>
+<rect x="0.5" y="0.5" width="1308" height="227" rx="14" fill="#1c1d20" stroke="#333438"/>
+<rect x="1" y="1" width="1307" height="226" rx="13.5" fill="url(#dots-dark)"/>
+<line x1="262" y1="90" x2="285" y2="90" stroke="#94969f" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="560" y1="90" x2="583" y2="90" stroke="#94969f" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="871" y1="90" x2="894" y2="90" stroke="#94969f" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="1206" y1="90" x2="1229" y2="90" stroke="#94969f" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<path d="M 1050.5 118 L 1050.5 170 Q 1050.5 180 1040.5 180 L 433 180 Q 423 180 423 170 L 423 161" fill="none" stroke="#e5bd78" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" marker-end="url(#arr-warn)"/>
+<rect x="665.75" y="169" width="142" height="22" rx="11" fill="#322f2a" stroke="#e5bd78" stroke-width="0.75"/>
+<text x="736.75" y="183.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#e5bd78">Way Back · at most 1</text>
+<rect x="24" y="63" width="237" height="54" rx="12" fill="#1c1d20" stroke="#424348" stroke-width="0.75"/>
+<text x="36" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#eaedf2">Map attack surface</text>
+<text x="36" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a7afbd">Chosen when run</text>
+<rect x="202" y="80.5" width="49" height="19" rx="6" fill="none" stroke="#424348" stroke-width="0.75" opacity="1"/>
+<text x="226.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#a7afbd">Agent</text>
+<rect x="287" y="22" width="272" height="136" rx="14" fill="#252f3d" stroke="#424348" stroke-width="1.5"/>
+<text x="301" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#84b2e7">Independent audits</text>
+<rect x="297" y="52" width="252" height="44" rx="10" fill="#1c1d20" stroke="#424348" stroke-width="0.75"/>
+<text x="309" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#eaedf2">Access &amp; auth boundaries</text>
+<text x="309" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#a7afbd">Chosen when run</text>
+<rect x="494" y="65" width="45" height="18" rx="6" fill="none" stroke="#424348" stroke-width="0.75"/>
+<text x="516.5" y="77.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#a7afbd">Agent</text>
+<rect x="297" y="104" width="252" height="44" rx="10" fill="#1c1d20" stroke="#424348" stroke-width="0.75"/>
+<text x="309" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#eaedf2">Input &amp; execution safety</text>
+<text x="309" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#a7afbd">Chosen when run</text>
+<rect x="494" y="117" width="45" height="18" rx="6" fill="none" stroke="#424348" stroke-width="0.75"/>
+<text x="516.5" y="129.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#a7afbd">Agent</text>
+<rect x="585" y="63" width="285" height="54" rx="12" fill="#1c1d20" stroke="#424348" stroke-width="0.75"/>
+<text x="597" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#eaedf2">Verify and rank findings</text>
+<text x="597" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a7afbd">Chosen when run</text>
+<rect x="811" y="80.5" width="49" height="19" rx="6" fill="none" stroke="#424348" stroke-width="0.75" opacity="1"/>
+<text x="835.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#a7afbd">Agent</text>
+<rect x="896" y="63" width="309" height="54" rx="12" fill="#322f2a" stroke="#e5bd78" stroke-width="0.75"/>
+<text x="908" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#eaedf2">Review security report</text>
+<text x="908" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#a7afbd">Waits for you</text>
+<rect x="1106" y="80.5" width="89" height="19" rx="6" fill="none" stroke="#e5bd78" stroke-width="0.75" opacity="0.65"/>
+<text x="1150.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#e5bd78">Human Check</text>
+<rect x="1231" y="78" width="54" height="24" rx="12" fill="#1c1d20" stroke="#424348" stroke-width="0.75"/>
+<text x="1258" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#a7afbd">Done</text>
 </svg>

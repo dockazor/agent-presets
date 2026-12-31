@@ -1,62 +1,44 @@
 #!/usr/bin/env node
-// Generates clean light & dark SVG step-graph diagrams for every `.dockazor-flow`
-// file under `flows/`. Run with `--check` in CI to verify diagrams stay in sync.
+// Generates light & dark SVG diagrams matching Dockazor's actual Flow Designer
+// (apps/web/src/tokens.css, flow-drawing.css, FlowDrawing.tsx, FlowWayCard.tsx).
+// Run with `--check` in CI to verify diagrams stay in sync with `flows/`.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const HEADER = 'dockazor-flow: 1\n';
 const WAY_BACK_RE = /^to ([a-z0-9][a-z0-9-]*), at most (\d+)$/;
 
+// Exact colors from apps/web/src/tokens.css (light & dark).
 const THEMES = {
 	light: {
-		bg: '#fafafa',
-		frame: '#e6e6ea',
-		card: '#ffffff',
-		cardStroke: '#d2d2d7',
-		groupBg: '#f2f6fc',
-		groupStroke: '#b9d4f4',
-		groupMemberBg: '#ffffff',
-		groupMemberStroke: '#cfe0f5',
-		checkBg: '#fdf6ea',
-		checkStroke: '#e8c488',
-		cmdBg: '#f5f5f7',
-		cmdStroke: '#d2d2d7',
-		ink: '#1d1d1f',
-		muted: '#6e6e73',
-		accent: '#0867ce',
-		checkInk: '#9a4f00',
-		checkDot: '#e08b14',
-		arrow: '#8e8e93',
-		wayBack: '#c44a0c',
-		wayBackBg: '#fdf3ec',
-		wayBackStroke: '#f2c4a6',
-		pillBg: '#f0f0f3',
-		pillInk: '#424245'
+		bg: '#ffffff',
+		dot: '#e6e6e9',
+		frame: '#e6e6e9',
+		elevated: '#ffffff',
+		hairline: '#e6e6e9',
+		hairlineStrong: '#d9d9dd',
+		text1: '#1d1d1f',
+		text2: '#5f6674',
+		grey3: '#868891',
+		accent: '#0965cf',
+		accentTint: '#eef4fc',
+		warn: '#905b13',
+		warnTint: '#f2ece3'
 	},
 	dark: {
-		bg: '#111215',
-		frame: '#2d2e33',
-		card: '#1a1b1f',
-		cardStroke: '#34363d',
-		groupBg: '#151c28',
-		groupStroke: '#2b4366',
-		groupMemberBg: '#1c2330',
-		groupMemberStroke: '#334d73',
-		checkBg: '#241d12',
-		checkStroke: '#5c431e',
-		cmdBg: '#1c1d22',
-		cmdStroke: '#383a42',
-		ink: '#f5f5f7',
-		muted: '#a1a1a8',
-		accent: '#5aa9ff',
-		checkInk: '#f5b95b',
-		checkDot: '#f29a0e',
-		arrow: '#7c7d85',
-		wayBack: '#ff9a4d',
-		wayBackBg: '#2b1b12',
-		wayBackStroke: '#6b3a1d',
-		pillBg: '#24252a',
-		pillInk: '#d1d1d6'
+		bg: '#1c1d20',
+		dot: '#333438',
+		frame: '#333438',
+		elevated: '#1c1d20',
+		hairline: '#333438',
+		hairlineStrong: '#424348',
+		text1: '#eaedf2',
+		text2: '#a7afbd',
+		grey3: '#94969f',
+		accent: '#84b2e7',
+		accentTint: '#252f3d',
+		warn: '#e5bd78',
+		warnTint: '#322f2a'
 	}
 };
 
@@ -158,6 +140,7 @@ function parseFlowSimple(raw) {
 				id,
 				name: n.name,
 				kind,
+				run: n.fields.get('run') ?? null,
 				wayBack,
 				members: n.children.map((c) => ({ id: c.fields.get('id') ?? '', name: c.name }))
 			};
@@ -165,67 +148,20 @@ function parseFlowSimple(raw) {
 	};
 }
 
-function estimateWidth(text, charPx = 7.4) {
-	return Math.ceil(text.length * charPx);
+function textW(str, px = 7.2) {
+	return Math.ceil(str.length * px);
 }
 
-function renderSvg(flow, themeName) {
-	const t = THEMES[themeName];
-	const PAD_X = 24;
-	const PAD_TOP = 20;
-	const GAP_X = 28;
-	const STEP_H = 54;
-	const MEMBER_H = 34;
-	const MEMBER_GAP = 8;
-	const GROUP_HEAD_H = 30;
-	const GROUP_PAD = 10;
+const TAG_LABEL = { agent: 'Agent', command: 'Command', approval: 'Human Check' };
 
-	const boxes = flow.nodes.map((node) => {
-		if (node.kind === 'group') {
-			const maxLabel = Math.max(
-				estimateWidth(node.name, 7.2) + 28,
-				...node.members.map((m) => estimateWidth(m.name, 7.1) + 40)
-			);
-			const w = Math.max(156, Math.min(230, maxLabel));
-			const h =
-				GROUP_HEAD_H +
-				node.members.length * MEMBER_H +
-				(node.members.length - 1) * MEMBER_GAP +
-				GROUP_PAD;
-			return { node, w, h };
-		}
-		const w = Math.max(118, Math.min(188, estimateWidth(node.name, 7.5) + 32));
-		return { node, w, h: STEP_H };
-	});
+function cardSub(node) {
+	if (node.kind === 'command') return node.run ?? 'Command';
+	if (node.kind === 'approval') return 'Waits for you';
+	return 'Chosen when run';
+}
 
-	const maxNodeH = Math.max(...boxes.map((b) => b.h));
-	const centerY = PAD_TOP + maxNodeH / 2;
-
-	let cursorX = PAD_X;
-	const idToIndex = new Map();
-	for (let i = 0; i < boxes.length; i++) {
-		const b = boxes[i];
-		b.x = cursorX;
-		b.y = centerY - b.h / 2;
-		b.cx = b.x + b.w / 2;
-		b.bottom = b.y + b.h;
-		idToIndex.set(b.node.id, i);
-		cursorX += b.w + GAP_X;
-	}
-	const totalW = cursorX - GAP_X + PAD_X;
-
-	// Compute way-back loop tracks sorted by span so nested loops never overlap.
-	const loops = [];
-	for (let i = 0; i < boxes.length; i++) {
-		const wb = boxes[i].node.wayBack;
-		if (!wb) continue;
-		const toIdx = idToIndex.get(wb.to);
-		if (toIdx === undefined || toIdx >= i) continue;
-		loops.push({ from: i, to: toIdx, max: wb.max, span: i - toIdx });
-	}
+function assignTracks(loops) {
 	loops.sort((a, b) => a.span - b.span || a.from - b.from);
-
-	// Assign vertical tracks without horizontal collision.
 	const tracks = [];
 	for (const loop of loops) {
 		let assigned = -1;
@@ -243,121 +179,239 @@ function renderSvg(flow, themeName) {
 		tracks[assigned].push(loop);
 		loop.track = assigned;
 	}
+	return tracks.length;
+}
 
-	const TRACK_BASE = PAD_TOP + maxNodeH + 22;
-	const TRACK_STEP = 28;
-	const totalH =
-		tracks.length > 0 ? TRACK_BASE + (tracks.length - 1) * TRACK_STEP + 24 : PAD_TOP + maxNodeH + 20;
+function renderSvg(flow, themeName) {
+	const t = THEMES[themeName];
+	const PAD_X = 24;
+	const GAP_X = 26;
+	const CARD_H = 54;
+	const MEMBER_H = 44;
+	const MEMBER_GAP = 8;
+	const GROUP_HEAD_H = 30;
+	const GROUP_PAD = 10;
+	const DONE_W = 54;
+	const DONE_H = 24;
 
-	// Slight x-offset if multiple loops depart from or arrive at the same node.
-	const departCounts = new Map();
-	const arriveCounts = new Map();
-	for (const loop of loops) {
-		departCounts.set(loop.from, (departCounts.get(loop.from) ?? 0) + 1);
-		arriveCounts.set(loop.to, (arriveCounts.get(loop.to) ?? 0) + 1);
+	const boxes = flow.nodes.map((node) => {
+		if (node.kind === 'group') {
+			const maxMemberW = Math.max(
+				...node.members.map((m) => Math.max(textW(m.name, 7.8), textW('Chosen when run', 6.6)) + 84)
+			);
+			const w = Math.max(204, Math.min(310, Math.max(maxMemberW, textW(node.name, 7.8) + 36)));
+			const h =
+				GROUP_HEAD_H +
+				node.members.length * MEMBER_H +
+				(node.members.length - 1) * MEMBER_GAP +
+				GROUP_PAD;
+			return { node, w, h };
+		}
+		const tag = TAG_LABEL[node.kind];
+		const tagW = textW(tag, 6.6) + 16;
+		const sub = cardSub(node);
+		const leftW = Math.max(textW(node.name, 8.0), textW(sub, 6.6));
+		const w = Math.max(164, Math.min(320, leftW + tagW + 44));
+		return { node, w, h: CARD_H, tag, tagW, sub };
+	});
+
+	const maxNodeH = Math.max(...boxes.map((b) => b.h));
+
+	// Split way-backs just like Dockazor's FlowDrawing:
+	// - Agent / Command / Group way-backs on TOP in --accent
+	// - Human Check way-backs on BOTTOM in --text-warn
+	const idToIndex = new Map(boxes.map((b, i) => [b.node.id, i]));
+	const topLoops = [];
+	const bottomLoops = [];
+	for (let i = 0; i < boxes.length; i++) {
+		const wb = boxes[i].node.wayBack;
+		if (!wb) continue;
+		const toIdx = idToIndex.get(wb.to);
+		if (toIdx === undefined || toIdx >= i) continue;
+		const item = {
+			from: i,
+			to: toIdx,
+			max: wb.max,
+			span: i - toIdx,
+			side: boxes[i].node.kind === 'approval' ? 'bottom' : 'top'
+		};
+		if (item.side === 'top') topLoops.push(item);
+		else bottomLoops.push(item);
 	}
-	const departSeen = new Map();
-	const arriveSeen = new Map();
 
+	const topTrackCount = assignTracks(topLoops);
+	const bottomTrackCount = assignTracks(bottomLoops);
+
+	const TRACK_STEP = 34;
+	const TOP_PAD = topTrackCount > 0 ? 22 + topTrackCount * TRACK_STEP + 14 : 22;
+	const BOT_PAD = bottomTrackCount > 0 ? 22 + bottomTrackCount * TRACK_STEP + 14 : 22;
+
+	const centerY = TOP_PAD + maxNodeH / 2;
+	const totalH = TOP_PAD + maxNodeH + BOT_PAD;
+
+	let cursorX = PAD_X;
+	for (const b of boxes) {
+		b.x = cursorX;
+		b.y = centerY - b.h / 2;
+		b.cx = b.x + b.w / 2;
+		b.top = b.y;
+		b.bottom = b.y + b.h;
+		cursorX += b.w + GAP_X;
+	}
+	const doneX = cursorX;
+	const doneY = centerY - DONE_H / 2;
+	const totalW = doneX + DONE_W + PAD_X;
+
+	const fontSans = `-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif`;
+	const patId = `dots-${themeName}`;
 	const parts = [];
+
 	parts.push(
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" height="${totalH}" role="img" aria-label="${esc(flow.name)} flow diagram">`
 	);
 	parts.push(`<title>${esc(flow.name)}</title>`);
 	parts.push(
 		`<defs>
-  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="${t.arrow}"/>
+  <pattern id="${patId}" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="0.9" fill="${t.dot}"/>
+  </pattern>
+  <marker id="arr-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="${t.grey3}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="${t.wayBack}"/>
+  <marker id="arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="${t.accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="${t.warn}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>`
 	);
+
+	// Canvas frame with Dockazor's 16 px dot grid (FlowGrid.tsx).
 	parts.push(
-		`<rect x="0.5" y="0.5" width="${totalW - 1}" height="${totalH - 1}" rx="12" fill="${t.bg}" stroke="${t.frame}"/>`
+		`<rect x="0.5" y="0.5" width="${totalW - 1}" height="${totalH - 1}" rx="14" fill="${t.bg}" stroke="${t.frame}"/>`
+	);
+	parts.push(
+		`<rect x="1" y="1" width="${totalW - 2}" height="${totalH - 2}" rx="13.5" fill="url(#${patId})"/>`
 	);
 
-	const fontSans = `-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif`;
-
-	// Forward connectors between consecutive main-line nodes.
-	for (let i = 0; i < boxes.length - 1; i++) {
+	// Main forward lines (including into Done pill).
+	for (let i = 0; i < boxes.length; i++) {
 		const a = boxes[i];
-		const b = boxes[i + 1];
-		const x1 = a.x + a.w + 2;
-		const x2 = b.x - 3;
+		const nextX = i < boxes.length - 1 ? boxes[i + 1].x : doneX;
 		parts.push(
-			`<line x1="${x1}" y1="${centerY}" x2="${x2}" y2="${centerY}" stroke="${t.arrow}" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>`
+			`<line x1="${a.x + a.w + 1}" y1="${centerY}" x2="${nextX - 2}" y2="${centerY}" stroke="${t.grey3}" stroke-width="1.5" marker-end="url(#arr-fwd)"/>`
 		);
 	}
 
-	// Way-back loops (drawn behind or cleanly below nodes).
-	for (const loop of loops) {
-		const fromBox = boxes[loop.from];
-		const toBox = boxes[loop.to];
-		const dIdx = departSeen.get(loop.from) ?? 0;
-		departSeen.set(loop.from, dIdx + 1);
-		const aIdx = arriveSeen.get(loop.to) ?? 0;
-		arriveSeen.set(loop.to, aIdx + 1);
-		const dTotal = departCounts.get(loop.from);
-		const aTotal = arriveCounts.get(loop.to);
+	// Render way-back arcs + real Dockazor .flow-way cards.
+	function drawLoops(loops, side) {
+		const departCounts = new Map();
+		const arriveCounts = new Map();
+		for (const l of loops) {
+			departCounts.set(l.from, (departCounts.get(l.from) ?? 0) + 1);
+			arriveCounts.set(l.to, (arriveCounts.get(l.to) ?? 0) + 1);
+		}
+		const departSeen = new Map();
+		const arriveSeen = new Map();
 
-		const startX = fromBox.cx + (dIdx - (dTotal - 1) / 2) * 14;
-		// Inner (shorter-span) loops arrive further right so outer loops wrap cleanly with zero crossings.
-		const endX = toBox.cx + ((aTotal - 1) / 2 - aIdx) * 14;
-		const startY = fromBox.bottom + 1;
-		const endY = toBox.bottom + 4;
-		const railY = TRACK_BASE + loop.track * TRACK_STEP;
-		const r = 8;
+		for (const loop of loops) {
+			const fromBox = boxes[loop.from];
+			const toBox = boxes[loop.to];
+			const dIdx = departSeen.get(loop.from) ?? 0;
+			departSeen.set(loop.from, dIdx + 1);
+			const aIdx = arriveSeen.get(loop.to) ?? 0;
+			arriveSeen.set(loop.to, aIdx + 1);
+			const dTotal = departCounts.get(loop.from);
+			const aTotal = arriveCounts.get(loop.to);
 
-		const d = [
-			`M ${startX} ${startY}`,
-			`L ${startX} ${railY - r}`,
-			`Q ${startX} ${railY} ${startX - r} ${railY}`,
-			`L ${endX + r} ${railY}`,
-			`Q ${endX} ${railY} ${endX} ${railY - r}`,
-			`L ${endX} ${endY}`
-		].join(' ');
+			const startX = fromBox.cx + (dIdx - (dTotal - 1) / 2) * 14;
+			const endX = toBox.cx + ((aTotal - 1) / 2 - aIdx) * 14;
+			const isTop = side === 'top';
+			const stroke = isTop ? t.accent : t.warn;
+			const cardBg = isTop ? t.elevated : t.warnTint;
+			const marker = isTop ? 'url(#arr-accent)' : 'url(#arr-warn)';
 
-		parts.push(
-			`<path d="${d}" fill="none" stroke="${t.wayBack}" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>`
-		);
+			const r = 10;
+			let railY;
+			let d;
+			if (isTop) {
+				railY = TOP_PAD - 20 - loop.track * TRACK_STEP;
+				const startY = fromBox.top - 1;
+				const endY = toBox.top - 3;
+				d = [
+					`M ${startX} ${startY}`,
+					`L ${startX} ${railY + r}`,
+					`Q ${startX} ${railY} ${startX - r} ${railY}`,
+					`L ${endX + r} ${railY}`,
+					`Q ${endX} ${railY} ${endX} ${railY + r}`,
+					`L ${endX} ${endY}`
+				].join(' ');
+			} else {
+				railY = TOP_PAD + maxNodeH + 22 + loop.track * TRACK_STEP;
+				const startY = fromBox.bottom + 1;
+				const endY = toBox.bottom + 3;
+				d = [
+					`M ${startX} ${startY}`,
+					`L ${startX} ${railY - r}`,
+					`Q ${startX} ${railY} ${startX - r} ${railY}`,
+					`L ${endX + r} ${railY}`,
+					`Q ${endX} ${railY} ${endX} ${railY - r}`,
+					`L ${endX} ${endY}`
+				].join(' ');
+			}
 
-		const midX = (startX + endX) / 2;
-		const label = `at most ${loop.max}`;
-		const pillW = Math.max(54, estimateWidth(label, 6.2) + 14);
-		const pillH = 17;
-		parts.push(
-			`<rect x="${midX - pillW / 2}" y="${railY - pillH / 2}" width="${pillW}" height="${pillH}" rx="8.5" fill="${t.wayBackBg}" stroke="${t.wayBackStroke}"/>`
-		);
-		parts.push(
-			`<text x="${midX}" y="${railY + 3.5}" text-anchor="middle" font-family="${fontSans}" font-size="10" font-weight="600" fill="${t.wayBack}">${esc(label)}</text>`
-		);
+			parts.push(
+				`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" marker-end="${marker}"/>`
+			);
+
+			const label = `Way Back · at most ${loop.max}`;
+			const cardW = Math.max(118, textW(label, 6.2) + 18);
+			const cardH = 22;
+			const midX = (startX + endX) / 2;
+			parts.push(
+				`<rect x="${midX - cardW / 2}" y="${railY - cardH / 2}" width="${cardW}" height="${cardH}" rx="11" fill="${cardBg}" stroke="${stroke}" stroke-width="0.75"/>`
+			);
+			parts.push(
+				`<text x="${midX}" y="${railY + 3.8}" text-anchor="middle" font-family="${fontSans}" font-size="11" font-weight="500" fill="${stroke}">${esc(label)}</text>`
+			);
+		}
 	}
 
-	// Nodes.
+	drawLoops(topLoops, 'top');
+	drawLoops(bottomLoops, 'bottom');
+
+	// Render step cards and Side-by-Side groups (exact FlowDrawing.tsx anatomy).
 	for (const b of boxes) {
 		const { node, x, y, w, h } = b;
 		if (node.kind === 'group') {
 			parts.push(
-				`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${t.groupBg}" stroke="${t.groupStroke}" stroke-dasharray="4 3"/>`
+				`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${t.accentTint}" stroke="${t.hairlineStrong}" stroke-width="1.5"/>`
 			);
 			parts.push(
-				`<circle cx="${x + 13}" cy="${y + 15}" r="3" fill="${t.accent}"/>` +
-					`<circle cx="${x + 20}" cy="${y + 15}" r="3" fill="${t.accent}" opacity="0.5"/>`
-			);
-			parts.push(
-				`<text x="${x + 29}" y="${y + 19}" font-family="${fontSans}" font-size="11" font-weight="600" fill="${t.accent}">${esc(node.name)}</text>`
+				`<text x="${x + 14}" y="${y + 20}" font-family="${fontSans}" font-size="12" font-weight="600" fill="${t.accent}">${esc(node.name)}</text>`
 			);
 			let my = y + GROUP_HEAD_H;
 			for (const m of node.members) {
 				const mx = x + GROUP_PAD;
 				const mw = w - GROUP_PAD * 2;
+				const tagW = textW('Agent', 6.2) + 14;
 				parts.push(
-					`<rect x="${mx}" y="${my}" width="${mw}" height="${MEMBER_H}" rx="7" fill="${t.groupMemberBg}" stroke="${t.groupMemberStroke}"/>`
+					`<rect x="${mx}" y="${my}" width="${mw}" height="${MEMBER_H}" rx="10" fill="${t.elevated}" stroke="${t.hairlineStrong}" stroke-width="0.75"/>`
 				);
 				parts.push(
-					`<text x="${mx + mw / 2}" y="${my + 21}" text-anchor="middle" font-family="${fontSans}" font-size="12" font-weight="500" fill="${t.ink}">${esc(m.name)}</text>`
+					`<text x="${mx + 12}" y="${my + 19}" font-family="${fontSans}" font-size="12.5" font-weight="600" fill="${t.text1}">${esc(m.name)}</text>`
+				);
+				parts.push(
+					`<text x="${mx + 12}" y="${my + 34}" font-family="${fontSans}" font-size="11" font-weight="400" fill="${t.text2}">Chosen when run</text>`
+				);
+				const tx = mx + mw - tagW - 10;
+				const ty = my + (MEMBER_H - 18) / 2;
+				parts.push(
+					`<rect x="${tx}" y="${ty}" width="${tagW}" height="18" rx="6" fill="none" stroke="${t.hairlineStrong}" stroke-width="0.75"/>`
+				);
+				parts.push(
+					`<text x="${tx + tagW / 2}" y="${ty + 12.5}" text-anchor="middle" font-family="${fontSans}" font-size="10.5" font-weight="500" fill="${t.text2}">Agent</text>`
 				);
 				my += MEMBER_H + MEMBER_GAP;
 			}
@@ -365,24 +419,37 @@ function renderSvg(flow, themeName) {
 		}
 
 		const isCheck = node.kind === 'approval';
-		const isCmd = node.kind === 'command';
-		const fill = isCheck ? t.checkBg : isCmd ? t.cmdBg : t.card;
-		const stroke = isCheck ? t.checkStroke : isCmd ? t.cmdStroke : t.cardStroke;
-		const tag = isCheck ? 'YOUR CHECK' : isCmd ? 'COMMAND' : 'AGENT';
-		const tagColor = isCheck ? t.checkInk : t.muted;
-		const dotColor = isCheck ? t.checkDot : isCmd ? t.muted : t.accent;
+		const fill = isCheck ? t.warnTint : t.elevated;
+		const stroke = isCheck ? t.warn : t.hairlineStrong;
+		const tagColor = isCheck ? t.warn : t.text2;
+		const tagStroke = isCheck ? t.warn : t.hairlineStrong;
 
 		parts.push(
-			`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${stroke}"/>`
-		);
-		parts.push(`<circle cx="${x + 13}" cy="${y + 16}" r="2.75" fill="${dotColor}"/>`);
-		parts.push(
-			`<text x="${x + 21}" y="${y + 19}" font-family="${fontSans}" font-size="9" font-weight="600" letter-spacing="0.06em" fill="${tagColor}">${tag}</text>`
+			`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="0.75"/>`
 		);
 		parts.push(
-			`<text x="${x + 12}" y="${y + 39}" font-family="${fontSans}" font-size="12.5" font-weight="600" fill="${t.ink}">${esc(node.name)}</text>`
+			`<text x="${x + 12}" y="${y + 23}" font-family="${fontSans}" font-size="13" font-weight="600" fill="${t.text1}">${esc(node.name)}</text>`
+		);
+		parts.push(
+			`<text x="${x + 12}" y="${y + 40}" font-family="${fontSans}" font-size="11.5" font-weight="400" fill="${t.text2}">${esc(b.sub)}</text>`
+		);
+		const tx = x + w - b.tagW - 10;
+		const ty = y + (h - 19) / 2;
+		parts.push(
+			`<rect x="${tx}" y="${ty}" width="${b.tagW}" height="19" rx="6" fill="none" stroke="${tagStroke}" stroke-width="0.75" opacity="${isCheck ? '0.65' : '1'}"/>`
+		);
+		parts.push(
+			`<text x="${tx + b.tagW / 2}" y="${ty + 13}" text-anchor="middle" font-family="${fontSans}" font-size="10.5" font-weight="500" fill="${tagColor}">${esc(b.tag)}</text>`
 		);
 	}
+
+	// Done end capsule (.flow-end).
+	parts.push(
+		`<rect x="${doneX}" y="${doneY}" width="${DONE_W}" height="${DONE_H}" rx="12" fill="${t.elevated}" stroke="${t.hairlineStrong}" stroke-width="0.75"/>`
+	);
+	parts.push(
+		`<text x="${doneX + DONE_W / 2}" y="${doneY + 15.5}" text-anchor="middle" font-family="${fontSans}" font-size="11.5" font-weight="500" fill="${t.text2}">Done</text>`
+	);
 
 	parts.push('</svg>\n');
 	return parts.join('\n');

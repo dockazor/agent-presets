@@ -1,50 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 182" width="1185" height="182" role="img" aria-label="Spike and design doc flow diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1771 228" width="1771" height="228" role="img" aria-label="Spike and design doc flow diagram">
 <title>Spike and design doc</title>
 <defs>
-  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#8e8e93"/>
+  <pattern id="dots-light" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="0.9" fill="#e6e6e9"/>
+  </pattern>
+  <marker id="arr-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#868891" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#c44a0c"/>
+  <marker id="arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#0965cf" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M1 1.2 L7 4 L1 6.8" fill="none" stroke="#905b13" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect x="0.5" y="0.5" width="1184" height="181" rx="12" fill="#fafafa" stroke="#e6e6ea"/>
-<line x1="186" y1="78" x2="209" y2="78" stroke="#8e8e93" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="401" y1="78" x2="424" y2="78" stroke="#8e8e93" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="617" y1="78" x2="640" y2="78" stroke="#8e8e93" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="797" y1="78" x2="820" y2="78" stroke="#8e8e93" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<line x1="1013" y1="78" x2="1036" y2="78" stroke="#8e8e93" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
-<path d="M 719 106 L 719 150 Q 719 158 711 158 L 529 158 Q 521 158 521 150 L 521 109" fill="none" stroke="#c44a0c" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
-<rect x="585" y="149.5" width="70" height="17" rx="8.5" fill="#fdf3ec" stroke="#f2c4a6"/>
-<text x="620" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#c44a0c">at most 2</text>
-<path d="M 1100 106 L 1100 150 Q 1100 158 1092 158 L 925 158 Q 917 158 917 150 L 917 109" fill="none" stroke="#c44a0c" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
-<rect x="973.5" y="149.5" width="70" height="17" rx="8.5" fill="#fdf3ec" stroke="#f2c4a6"/>
-<text x="1008.5" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#c44a0c">at most 2</text>
-<rect x="24" y="51" width="160" height="54" rx="9" fill="#ffffff" stroke="#d2d2d7"/>
-<circle cx="37" cy="67" r="2.75" fill="#0867ce"/>
-<text x="45" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#6e6e73">AGENT</text>
-<text x="36" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Frame the problem</text>
-<rect x="212" y="20" width="187" height="116" rx="10" fill="#f2f6fc" stroke="#b9d4f4" stroke-dasharray="4 3"/>
-<circle cx="225" cy="35" r="3" fill="#0867ce"/><circle cx="232" cy="35" r="3" fill="#0867ce" opacity="0.5"/>
-<text x="241" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0867ce">Explore two approaches</text>
-<rect x="222" y="50" width="167" height="34" rx="7" fill="#ffffff" stroke="#cfe0f5"/>
-<text x="305.5" y="71" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#1d1d1f">Minimalist approach</text>
-<rect x="222" y="92" width="167" height="34" rx="7" fill="#ffffff" stroke="#cfe0f5"/>
-<text x="305.5" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#1d1d1f">Clean-slate approach</text>
-<rect x="427" y="51" width="188" height="54" rx="9" fill="#ffffff" stroke="#d2d2d7"/>
-<circle cx="440" cy="67" r="2.75" fill="#0867ce"/>
-<text x="448" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#6e6e73">AGENT</text>
-<text x="439" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Compare and recommend</text>
-<rect x="643" y="51" width="152" height="54" rx="9" fill="#fdf6ea" stroke="#e8c488"/>
-<circle cx="656" cy="67" r="2.75" fill="#e08b14"/>
-<text x="664" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#9a4f00">YOUR CHECK</text>
-<text x="655" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Choose direction</text>
-<rect x="823" y="51" width="188" height="54" rx="9" fill="#ffffff" stroke="#d2d2d7"/>
-<circle cx="836" cy="67" r="2.75" fill="#0867ce"/>
-<text x="844" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#6e6e73">AGENT</text>
-<text x="835" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Write implementation plan</text>
-<rect x="1039" y="51" width="122" height="54" rx="9" fill="#fdf6ea" stroke="#e8c488"/>
-<circle cx="1052" cy="67" r="2.75" fill="#e08b14"/>
-<text x="1060" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#9a4f00">YOUR CHECK</text>
-<text x="1051" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Approve plan</text>
+<rect x="0.5" y="0.5" width="1770" height="227" rx="14" fill="#ffffff" stroke="#e6e6e9"/>
+<rect x="1" y="1" width="1769" height="226" rx="13.5" fill="url(#dots-light)"/>
+<line x1="254" y1="90" x2="277" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="520" y1="90" x2="543" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="807" y1="90" x2="830" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="1094" y1="90" x2="1117" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="1413" y1="90" x2="1436" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<line x1="1668" y1="90" x2="1691" y2="90" stroke="#868891" stroke-width="1.5" marker-end="url(#arr-fwd)"/>
+<path d="M 962.5 118 L 962.5 170 Q 962.5 180 952.5 180 L 685.5 180 Q 675.5 180 675.5 170 L 675.5 120" fill="none" stroke="#905b13" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" marker-end="url(#arr-warn)"/>
+<rect x="748" y="169" width="142" height="22" rx="11" fill="#f2ece3" stroke="#905b13" stroke-width="0.75"/>
+<text x="819" y="183.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#905b13">Way Back · at most 2</text>
+<path d="M 1552.5 118 L 1552.5 170 Q 1552.5 180 1542.5 180 L 1275.5 180 Q 1265.5 180 1265.5 170 L 1265.5 120" fill="none" stroke="#905b13" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" marker-end="url(#arr-warn)"/>
+<rect x="1338" y="169" width="142" height="22" rx="11" fill="#f2ece3" stroke="#905b13" stroke-width="0.75"/>
+<text x="1409" y="183.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#905b13">Way Back · at most 2</text>
+<rect x="24" y="63" width="229" height="54" rx="12" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="36" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">Frame the problem</text>
+<text x="36" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6674">Chosen when run</text>
+<rect x="194" y="80.5" width="49" height="19" rx="6" fill="none" stroke="#d9d9dd" stroke-width="0.75" opacity="1"/>
+<text x="218.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5f6674">Agent</text>
+<rect x="279" y="22" width="240" height="136" rx="14" fill="#eef4fc" stroke="#d9d9dd" stroke-width="1.5"/>
+<text x="293" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0965cf">Explore two approaches</text>
+<rect x="289" y="52" width="220" height="44" rx="10" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="301" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Minimalist approach</text>
+<text x="301" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f6674">Chosen when run</text>
+<rect x="454" y="65" width="45" height="18" rx="6" fill="none" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="476.5" y="77.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5f6674">Agent</text>
+<rect x="289" y="104" width="220" height="44" rx="10" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="301" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1d1d1f">Clean-slate approach</text>
+<text x="301" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f6674">Chosen when run</text>
+<rect x="454" y="117" width="45" height="18" rx="6" fill="none" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="476.5" y="129.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5f6674">Agent</text>
+<rect x="545" y="63" width="261" height="54" rx="12" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="557" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">Compare and recommend</text>
+<text x="557" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6674">Chosen when run</text>
+<rect x="747" y="80.5" width="49" height="19" rx="6" fill="none" stroke="#d9d9dd" stroke-width="0.75" opacity="1"/>
+<text x="771.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5f6674">Agent</text>
+<rect x="832" y="63" width="261" height="54" rx="12" fill="#f2ece3" stroke="#905b13" stroke-width="0.75"/>
+<text x="844" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">Choose direction</text>
+<text x="844" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6674">Waits for you</text>
+<rect x="994" y="80.5" width="89" height="19" rx="6" fill="none" stroke="#905b13" stroke-width="0.75" opacity="0.65"/>
+<text x="1038.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#905b13">Human Check</text>
+<rect x="1119" y="63" width="293" height="54" rx="12" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="1131" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">Write implementation plan</text>
+<text x="1131" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6674">Chosen when run</text>
+<rect x="1353" y="80.5" width="49" height="19" rx="6" fill="none" stroke="#d9d9dd" stroke-width="0.75" opacity="1"/>
+<text x="1377.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5f6674">Agent</text>
+<rect x="1438" y="63" width="229" height="54" rx="12" fill="#f2ece3" stroke="#905b13" stroke-width="0.75"/>
+<text x="1450" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f">Approve plan</text>
+<text x="1450" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6674">Waits for you</text>
+<rect x="1568" y="80.5" width="89" height="19" rx="6" fill="none" stroke="#905b13" stroke-width="0.75" opacity="0.65"/>
+<text x="1612.5" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#905b13">Human Check</text>
+<rect x="1693" y="78" width="54" height="24" rx="12" fill="#ffffff" stroke="#d9d9dd" stroke-width="0.75"/>
+<text x="1720" y="93.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5f6674">Done</text>
 </svg>
