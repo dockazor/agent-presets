@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 951 148" width="951" height="148" role="img" aria-label="Flaky test hunt flow diagram">
+<title>Flaky test hunt</title>
+<defs>
+  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#7c7d85"/>
+  </marker>
+  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#ff9a4d"/>
+  </marker>
+</defs>
+<rect x="0.5" y="0.5" width="950" height="147" rx="12" fill="#111215" stroke="#2d2e33"/>
+<line x1="214" y1="47" x2="237" y2="47" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="409" y1="47" x2="432" y2="47" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="625" y1="47" x2="648" y2="47" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="783" y1="47" x2="806" y2="47" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<path d="M 323.5 75 L 323.5 88 Q 323.5 96 315.5 96 L 126 96 Q 118 96 118 88 L 118 78" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="185.75" y="87.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="220.75" y="99.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 716 75 L 716 88 Q 716 96 708 96 L 544 96 Q 536 96 536 88 L 536 78" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="591" y="87.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="626" y="99.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 868 75 L 868 116 Q 868 124 860 124 L 530 124 Q 522 124 522 116 L 522 78" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="660" y="115.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="695" y="127.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<rect x="24" y="20" width="188" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="37" cy="36" r="2.75" fill="#5aa9ff"/>
+<text x="45" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="36" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Diagnose nondeterminism</text>
+<rect x="240" y="20" width="167" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="253" cy="36" r="2.75" fill="#f29a0e"/>
+<text x="261" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="252" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Confirm root cause</text>
+<rect x="435" y="20" width="188" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="448" cy="36" r="2.75" fill="#5aa9ff"/>
+<text x="456" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="447" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Fix deterministically</text>
+<rect x="651" y="20" width="130" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="664" cy="36" r="2.75" fill="#5aa9ff"/>
+<text x="672" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="663" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Stress verify</text>
+<rect x="809" y="20" width="118" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="822" cy="36" r="2.75" fill="#f29a0e"/>
+<text x="830" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="821" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Accept fix</text>
+</svg>

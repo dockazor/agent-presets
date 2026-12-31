@@ -15,9 +15,10 @@ Thank you for sharing a workflow with the Dockazor community. Every flow in this
 
 1. Export your flow from Dockazor (**Flows → right-click → Export…**) or write it following [SPEC.md](./SPEC.md).
 2. Save it under `flows/community/<kebab-case-name>.dockazor-flow`.
-3. Add a row to the **Community Flows** table in [README.md](./README.md) with a one-line description.
-4. Validate locally with Node 22+:
+3. Generate the light & dark SVG diagrams and validate locally with Node 22+:
    ```sh
+   node scripts/render-diagrams.mjs
    node scripts/validate.mjs
    ```
+4. Add your flow card (with its diagram `<picture>` block) to the right section in [README.md](./README.md).
 5. Open a pull request describing what problem the flow solves and what agent pairing you like to run it with.

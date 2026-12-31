@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 210" width="1016" height="210" role="img" aria-label="Legacy module migration flow diagram">
+<title>Legacy module migration</title>
+<defs>
+  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#7c7d85"/>
+  </marker>
+  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#ff9a4d"/>
+  </marker>
+</defs>
+<rect x="0.5" y="0.5" width="1015" height="209" rx="12" fill="#111215" stroke="#2d2e33"/>
+<line x1="193" y1="78" x2="216" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="373" y1="78" x2="396" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="589" y1="78" x2="612" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="814" y1="78" x2="837" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<path d="M 295 106 L 295 150 Q 295 158 287 158 L 115.5 158 Q 107.5 158 107.5 150 L 107.5 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="166.25" y="149.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="201.25" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 713.5 137 L 713.5 150 Q 713.5 158 705.5 158 L 508 158 Q 500 158 500 150 L 500 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="571.75" y="149.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="606.75" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 916 106 L 916 178 Q 916 186 908 186 L 494 186 Q 486 186 486 178 L 486 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="666" y="177.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="701" y="189.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<rect x="24" y="51" width="167" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="37" cy="67" r="2.75" fill="#5aa9ff"/>
+<text x="45" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="36" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Lock down behavior</text>
+<rect x="219" y="51" width="152" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="232" cy="67" r="2.75" fill="#f29a0e"/>
+<text x="240" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="231" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Confirm baseline</text>
+<rect x="399" y="51" width="188" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="412" cy="67" r="2.75" fill="#5aa9ff"/>
+<text x="420" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="411" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Migrate incrementally</text>
+<rect x="615" y="20" width="197" height="116" rx="10" fill="#151c28" stroke="#2b4366" stroke-dasharray="4 3"/>
+<circle cx="628" cy="35" r="3" fill="#5aa9ff"/><circle cx="635" cy="35" r="3" fill="#5aa9ff" opacity="0.5"/>
+<text x="644" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#5aa9ff">Parity reviews</text>
+<rect x="625" y="50" width="177" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
+<text x="713.5" y="71" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Behavioral parity</text>
+<rect x="625" y="92" width="177" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
+<text x="713.5" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Caller &amp; cleanup check</text>
+<rect x="840" y="51" width="152" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="853" cy="67" r="2.75" fill="#f29a0e"/>
+<text x="861" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="852" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Accept migration</text>
+</svg>

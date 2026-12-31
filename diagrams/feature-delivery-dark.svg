@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 210" width="832" height="210" role="img" aria-label="Feature delivery flow diagram">
+<title>Feature delivery</title>
+<defs>
+  <marker id="arrow-fwd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#7c7d85"/>
+  </marker>
+  <marker id="arrow-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#ff9a4d"/>
+  </marker>
+</defs>
+<rect x="0.5" y="0.5" width="831" height="209" rx="12" fill="#111215" stroke="#2d2e33"/>
+<line x1="148" y1="78" x2="171" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="306" y1="78" x2="329" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="452" y1="78" x2="475" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<line x1="645" y1="78" x2="668" y2="78" stroke="#7c7d85" stroke-width="1.5" marker-end="url(#arrow-fwd)"/>
+<path d="M 239 106 L 239 150 Q 239 158 231 158 L 93 158 Q 85 158 85 150 L 85 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="127" y="149.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="162" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 560.5 137 L 560.5 150 Q 560.5 158 552.5 158 L 406 158 Q 398 158 398 150 L 398 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="444.25" y="149.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="479.25" y="161.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<path d="M 739.5 106 L 739.5 178 Q 739.5 186 731.5 186 L 392 186 Q 384 186 384 178 L 384 109" fill="none" stroke="#ff9a4d" stroke-width="1.5" stroke-dasharray="4 3.5" marker-end="url(#arrow-back)"/>
+<rect x="526.75" y="177.5" width="70" height="17" rx="8.5" fill="#2b1b12" stroke="#6b3a1d"/>
+<text x="561.75" y="189.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#ff9a4d">at most 2</text>
+<rect x="24" y="51" width="122" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="37" cy="67" r="2.75" fill="#5aa9ff"/>
+<text x="45" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="36" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Define scope</text>
+<rect x="174" y="51" width="130" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="187" cy="67" r="2.75" fill="#f29a0e"/>
+<text x="195" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="186" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Approve scope</text>
+<rect x="332" y="51" width="118" height="54" rx="9" fill="#1a1b1f" stroke="#34363d"/>
+<circle cx="345" cy="67" r="2.75" fill="#5aa9ff"/>
+<text x="353" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#a1a1a8">AGENT</text>
+<text x="344" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Implement</text>
+<rect x="478" y="20" width="165" height="116" rx="10" fill="#151c28" stroke="#2b4366" stroke-dasharray="4 3"/>
+<circle cx="491" cy="35" r="3" fill="#5aa9ff"/><circle cx="498" cy="35" r="3" fill="#5aa9ff" opacity="0.5"/>
+<text x="507" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#5aa9ff">Independent reviews</text>
+<rect x="488" y="50" width="145" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
+<text x="560.5" y="71" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Behavior</text>
+<rect x="488" y="92" width="145" height="34" rx="7" fill="#1c2330" stroke="#334d73"/>
+<text x="560.5" y="113" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#f5f5f7">Integration</text>
+<rect x="671" y="51" width="137" height="54" rx="9" fill="#241d12" stroke="#5c431e"/>
+<circle cx="684" cy="67" r="2.75" fill="#f29a0e"/>
+<text x="692" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#f5b95b">YOUR CHECK</text>
+<text x="683" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Accept feature</text>
+</svg>
