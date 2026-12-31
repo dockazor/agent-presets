@@ -3,16 +3,16 @@ version: 1
 
 # Dependency upgrade
 
-## Assess impact
+## Check impact
 id: assess
 agent: any
 level: ask
 brief:
-    Identify the current and requested versions, direct consumers, runtime requirements and breaking changes using available release notes and local manifests. Write .dockazor/context/flow/{run}/notes/upgrade.md with the proposed version, unknowns, compatibility checks and rollback steps. Summarize the proposed version, risks and rollback plan in chat. Leave all dependencies, manifests and lockfiles unchanged for the Upgrade step.
+    Check the current and requested versions, release notes, supported runtimes and local callers. Write .dockazor/context/flow/{run}/notes/upgrade.md with the proposed version, breaking changes, unknowns, checks to run and rollback steps. Summarize the version, risks and rollback path in chat. Change no tracked files.
 
-## Approve version
-id: version-check
-ask: Is this version appropriate for the supported runtimes and rollback plan?
+## Approve the version
+id: approve
+ask: Is this the right version and rollback plan? After you approve, the flow finishes on its own.
 way back: to assess, at most 2
 
 ## Upgrade
@@ -20,18 +20,13 @@ id: upgrade
 agent: any
 level: ask
 brief:
-    Follow .dockazor/context/flow/{run}/notes/upgrade.md using the repository's package manager and pinning policy. Limit updates to the approved dependency, required transitives and necessary caller changes. Regenerate the lockfile with project tooling where applicable. Run the affected builds and tests. Leave publishing to the maintainer.
+    Apply the approved upgrade in .dockazor/context/flow/{run}/notes/upgrade.md using the project's package manager and pinning rules. Update only the approved package, required transitives, lockfile and affected callers, then run the affected builds and tests.
 
 ## Check consumers
 id: consumers
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/upgrade.md and inspect the manifest and lockfile diff for unrelated churn. Verify the resolved version, peer constraints and one real consumer path. List any unsupported runtime checks explicitly. Review without changing files.
-way back: to upgrade, at most 2
-when: the resolution diverges from the approved version, a supported consumer breaks, or unrelated packages changed unnecessarily
-
-## Accept upgrade
-id: accept
-ask: Are the dependency changes scoped and the affected consumers working?
-way back: to upgrade, at most 2
+    Inspect the manifest and lockfile diff against .dockazor/context/flow/{run}/notes/upgrade.md for unrelated churn. Confirm the resolved version, check peer constraints and exercise one real caller path. Change no files. End with a report in chat: the version resolved, what ran, what was not checked and how to roll back.
+way back: to upgrade, at most 3
+when: the wrong version resolved, a caller broke or unrelated packages changed

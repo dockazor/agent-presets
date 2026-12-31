@@ -4,40 +4,35 @@ goal: optional
 
 # Repo architecture brief
 
-## Scope the repository
+## Scope the repo
 id: scope
 agent: any
 level: ask
 brief:
-    Identify the repository layout, package manifests, languages, and the subsystem named in the goal (or the main application if no goal was given). Write a short orientation note to .dockazor/context/flow/{run}/notes/scope.md for the parallel explorers. Leave tracked files unchanged.
+    Check the project layout, manifests, languages and the area named in the goal, or the main app if no goal was given. Write a short orientation note in .dockazor/context/flow/{run}/notes/scope.md. Change no tracked files.
 
-## Explore codebase
+## Explore
 id: explore
 brief:
-    Read .dockazor/context/flow/{run}/notes/scope.md and inspect the repository without modifying any tracked files. Cite exact file paths and symbols for every claim.
+    Read .dockazor/context/flow/{run}/notes/scope.md and inspect the code directly. Cite exact file paths and symbols for every claim. Change no tracked files.
 
-### Entrypoints & modules
+### Entrypoints and modules
 id: modules
 agent: any
 level: ask
 brief:
-    Map top-level packages, build and test commands, runtime entrypoints, and module boundaries. Write findings to .dockazor/context/flow/{run}/notes/arch-modules.md.
+    Map top-level packages, build and test commands, runtime entrypoints and module boundaries. Write .dockazor/context/flow/{run}/notes/arch-modules.md.
 
-### State & data flow
+### State and data flow
 id: data-flow
 agent: any
 level: ask
 brief:
-    Trace how requests, events, persisted state, and external boundaries move through the system end to end. Write findings to .dockazor/context/flow/{run}/notes/arch-data.md.
+    Trace how requests, events, persisted state and external boundaries move through the system end to end. Write .dockazor/context/flow/{run}/notes/arch-data.md.
 
-## Synthesize one-page brief
+## Write the brief
 id: synthesize
 agent: any
 level: ask
 brief:
-    Read scope.md, arch-modules.md, and arch-data.md in .dockazor/context/flow/{run}/notes/. Produce a clear, concise architecture brief in chat covering key directories, core invariants, end-to-end data flow, and where to make common changes—with exact file references. Leave tracked files unchanged.
-
-## Review brief
-id: accept
-ask: Does this brief give you a clear, accurate map of the codebase?
-way back: to synthesize, at most 1
+    Read .dockazor/context/flow/{run}/notes/scope.md, .dockazor/context/flow/{run}/notes/arch-modules.md and .dockazor/context/flow/{run}/notes/arch-data.md. Spot-check the main claims against the files they cite. Change no tracked files. End with a one-page map in chat: key folders, core invariants, end-to-end data flow and where common changes live.

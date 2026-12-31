@@ -4,40 +4,35 @@ goal: optional
 
 # Security audit
 
-## Map attack surface
+## Map the surface
 id: map
 agent: any
 level: ask
 brief:
-    Identify the repository's trust boundaries, entry points, external inputs, subprocess calls, file access, auth checks, and secret handling. Write a concise scope map to .dockazor/context/flow/{run}/notes/surface.md. Leave tracked files unchanged.
+    Find the trust boundaries, entry points, external inputs, shell or subprocess calls, file access, auth checks and secret handling in the goal, or across the project if no goal was given. Write .dockazor/context/flow/{run}/notes/surface.md with the surfaces to audit. Change no tracked files.
 
-## Independent audits
+## Audit
 id: audit
 brief:
-    Inspect only the surfaces in .dockazor/context/flow/{run}/notes/surface.md. Leave tracked files unchanged. For each finding provide severity, exact file and line, a concrete exploit or failure scenario, and a proposed fix.
+    Audit only the surfaces in .dockazor/context/flow/{run}/notes/surface.md. Report real problems, not theoretical checklists. For each give severity, file and line, how it can be reached or exploited, and a fix. Change no tracked files. Write your own note even when you find nothing.
 
-### Access & auth boundaries
-id: auth-audit
+### Access and auth
+id: auth
 agent: any
 level: ask
 brief:
-    Check authentication, authorization, privilege boundaries, session handling, and tenant or workspace isolation. Write findings to .dockazor/context/flow/{run}/notes/audit-auth.md.
+    Check authentication, authorization, privilege boundaries, session handling and workspace or tenant isolation. Write .dockazor/context/flow/{run}/notes/audit-auth.md.
 
-### Input & execution safety
-id: input-audit
+### Input and execution
+id: input
 agent: any
 level: ask
 brief:
-    Check command execution, path traversal, deserialization, SQL or template injection, SSRF, and accidental leakage of secrets in logs or errors. Write findings to .dockazor/context/flow/{run}/notes/audit-input.md.
+    Check shell execution, path traversal, deserialization, injection, SSRF and secrets leaked in logs or errors. Write .dockazor/context/flow/{run}/notes/audit-input.md.
 
-## Verify and rank findings
-id: triage
+## Confirm findings
+id: confirm
 agent: any
 level: ask
 brief:
-    Read surface.md, audit-auth.md, and audit-input.md in .dockazor/context/flow/{run}/notes/. Recheck every finding against the actual code, discard false positives, deduplicate overlaps, and present a severity-ranked report in chat with concrete remediation steps. Leave tracked files unchanged.
-
-## Review security report
-id: accept
-ask: Are the verified findings clear and actionable?
-way back: to audit, at most 1
+    Read .dockazor/context/flow/{run}/notes/surface.md, .dockazor/context/flow/{run}/notes/audit-auth.md and .dockazor/context/flow/{run}/notes/audit-input.md. Try to disprove each finding against the code, drop false positives and merge duplicates. Change no tracked files. End with a report in chat: confirmed problems worst first with concrete fixes, open questions and what was not checked. Say plainly if none held up.

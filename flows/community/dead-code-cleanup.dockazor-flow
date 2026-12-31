@@ -4,35 +4,30 @@ goal: optional
 
 # Dead code cleanup
 
-## Inventory dead code
+## Find unused code
 id: inventory
 agent: any
 level: ask
 brief:
-    Scan the target area (or repository if no goal was given) for unused exports, unreachable branches, orphaned tests, stale config flags, and dead files. Verify each candidate has no dynamic, string-based, or config-based references. Write the verified candidate list with file and line citations to .dockazor/context/flow/{run}/notes/dead-code.md. Leave tracked files unchanged.
+    Scan the area in the goal, or the whole project if no goal was given, for unused exports, unreachable branches, orphaned tests, stale flags and dead files. Check that nothing reaches each candidate dynamically, by string or from config. Write .dockazor/context/flow/{run}/notes/dead-code.md with each candidate, its file and line, and why it is safe to delete. Summarize the list in chat. Change no tracked files.
 
 ## Approve deletions
-id: delete-check
-ask: Are all listed files and symbols safe to remove?
+id: approve
+ask: Are these files and symbols safe to remove? After you approve, the flow finishes on its own.
 way back: to inventory, at most 2
 
-## Delete cleanly
+## Remove it
 id: delete
 agent: any
 level: ask
 brief:
-    Remove only the approved items in .dockazor/context/flow/{run}/notes/dead-code.md along with their orphaned tests, imports, and docs. Keep commits small and cohesive, and run type checks, lint, and tests.
+    Remove only the approved items in .dockazor/context/flow/{run}/notes/dead-code.md along with their dead tests, imports and docs. Commit in small pieces and run type checks, lint and tests.
 
-## Verify nothing broke
+## Verify
 id: verify
 agent: any
 level: ask
 brief:
-    Inspect the deletion diff without editing files. Confirm no public entry point, script, config, or dynamic caller was broken and no half-deleted remnants remain.
-way back: to delete, at most 2
-when: a live caller broke, tests failed, or remnants of a removed feature were left behind
-
-## Accept cleanup
-id: accept
-ask: Is the codebase cleaner with all checks passing?
-way back: to delete, at most 2
+    Review the deletion commits and run the project's tests and build. Check that no entry point, script, config or dynamic caller broke and no half-deleted remnants stayed behind. Change no files. End with a report in chat: what was removed, what ran and what was not checked.
+way back: to delete, at most 3
+when: a live caller broke, a check failed or remnants of a removed feature were left behind

@@ -8,11 +8,11 @@ id: red
 agent: any
 level: ask
 brief:
-    Translate the goal into focused, deterministic tests at the public boundary covering expected behavior and at least one failure case. Run the new tests to confirm they fail for the right reason. Leave production code unchanged and record the failing command and output in .dockazor/context/flow/{run}/notes/tdd.md.
+    Turn the goal into focused, deterministic tests at the smallest public interface covering the happy path and at least one failure case. Run them and check that each fails because the behavior is missing, not because of a mistake in the test. Do not change product code. Record the command and output in .dockazor/context/flow/{run}/notes/tdd.md and summarize the cases in chat.
 
-## Confirm test spec
-id: red-check
-ask: Do the failing tests accurately specify the behavior you want?
+## Approve the tests
+id: approve
+ask: Do these failing tests describe the behavior you want? After you approve, the flow finishes on its own.
 way back: to red, at most 2
 
 ## Make tests pass
@@ -20,25 +20,20 @@ id: green
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/tdd.md. Write the smallest clean implementation that makes the new tests and neighboring suite pass without weakening or modifying the test assertions. Commit your work.
+    Read .dockazor/context/flow/{run}/notes/tdd.md and write the smallest clean code that makes the new tests and their neighbors pass. Do not weaken or alter the approved assertions. Commit your work.
 
-## Refactor cleanly
+## Refactor
 id: refactor
 agent: any
 level: ask
 brief:
-    Improve clarity and remove duplication introduced in the previous step while keeping all tests green and public behavior identical. Keep commits focused.
+    Remove duplication or awkward structure introduced in the previous step while keeping all tests green and public behavior identical. Keep commits focused.
 
-## Audit assertions
+## Check the tests
 id: audit
 agent: any
 level: ask
 brief:
-    Inspect the diff from the first commit to now without editing files. Verify no test assertion was weakened, skipped, or bypassed with mocks, and check one edge case beyond the new tests.
-way back: to green, at most 2
-when: a test was weakened, a failure path was skipped, or behavior breaks on a nearby edge case
-
-## Accept implementation
-id: accept
-ask: Is the implementation clean, well-tested, and ready to merge?
-way back: to green, at most 2
+    Compare the run's commits with .dockazor/context/flow/{run}/notes/tdd.md and try one nearby edge case. Check that no approved assertion was weakened, skipped or mocked away, and run the affected suite. Change no files. End with a report in chat: what was built, what ran and any gap left.
+way back: to green, at most 3
+when: an approved test was weakened, a failure case was skipped or a nearby edge case breaks

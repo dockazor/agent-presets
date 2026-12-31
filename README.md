@@ -129,7 +129,7 @@ Run checks, plan rollout and rollback, and write release notes in parallel for a
 
 Extra flows for specific jobs, to import when you need them. Open a pull request to propose more.
 
-### Security audit &nbsp; <sub>asks you once · `goal: optional` · [View file](./flows/community/security-audit.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/security-audit.dockazor-flow)</sub>
+### Security audit &nbsp; <sub>finishes on its own · `goal: optional` · [View file](./flows/community/security-audit.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/security-audit.dockazor-flow)</sub>
 Give it nothing or an area to check; get confirmed security problems ranked worst first.
 <a href="./flows/community/security-audit.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/security-audit-dark.svg"><img alt="Security audit flow diagram" src="./diagrams/security-audit-light.svg"></picture></a>
 
@@ -137,27 +137,27 @@ Give it nothing or an area to check; get confirmed security problems ranked wors
 Give it a failed check or log; get the build fixed at its cause and verified locally.
 <a href="./flows/community/ci-failure-fix.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/ci-failure-fix-dark.svg"><img alt="CI failure fix flow diagram" src="./diagrams/ci-failure-fix-light.svg"></picture></a>
 
-### Dead code cleanup &nbsp; <sub>asks you 2 times · `goal: optional` · [View file](./flows/community/dead-code-cleanup.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dead-code-cleanup.dockazor-flow)</sub>
+### Dead code cleanup &nbsp; <sub>asks you once · `goal: optional` · [View file](./flows/community/dead-code-cleanup.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dead-code-cleanup.dockazor-flow)</sub>
 Give it nothing or an area to clean; get unused code removed after you approve the list.
 <a href="./flows/community/dead-code-cleanup.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/dead-code-cleanup-dark.svg"><img alt="Dead code cleanup flow diagram" src="./diagrams/dead-code-cleanup-light.svg"></picture></a>
 
-### Repo architecture brief &nbsp; <sub>asks you once · `goal: optional` · [View file](./flows/community/repo-architecture-brief.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/repo-architecture-brief.dockazor-flow)</sub>
+### Repo architecture brief &nbsp; <sub>finishes on its own · `goal: optional` · [View file](./flows/community/repo-architecture-brief.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/repo-architecture-brief.dockazor-flow)</sub>
 Give it nothing or what you want to understand; get a one-page map of the codebase.
 <a href="./flows/community/repo-architecture-brief.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/repo-architecture-brief-dark.svg"><img alt="Repo architecture brief flow diagram" src="./diagrams/repo-architecture-brief-light.svg"></picture></a>
 
-### Legacy module migration &nbsp; <sub>asks you 2 times · [View file](./flows/community/legacy-module-migration.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/legacy-module-migration.dockazor-flow)</sub>
+### Legacy module migration &nbsp; <sub>finishes on its own · [View file](./flows/community/legacy-module-migration.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/legacy-module-migration.dockazor-flow)</sub>
 Give it the old module and what replaces it; get the module moved with the same behavior.
 <a href="./flows/community/legacy-module-migration.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/legacy-module-migration-dark.svg"><img alt="Legacy module migration flow diagram" src="./diagrams/legacy-module-migration-light.svg"></picture></a>
 
-### TDD red-green-refactor &nbsp; <sub>asks you 2 times · [View file](./flows/community/tdd-red-green-refactor.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/tdd-red-green-refactor.dockazor-flow)</sub>
+### TDD red-green-refactor &nbsp; <sub>asks you once · [View file](./flows/community/tdd-red-green-refactor.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/tdd-red-green-refactor.dockazor-flow)</sub>
 Give it the behavior you want; get working code built from tests you approved.
 <a href="./flows/community/tdd-red-green-refactor.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/tdd-red-green-refactor-dark.svg"><img alt="TDD red-green-refactor flow diagram" src="./diagrams/tdd-red-green-refactor-light.svg"></picture></a>
 
-### Dependency upgrade &nbsp; <sub>asks you 2 times · [View file](./flows/community/dependency-upgrade.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dependency-upgrade.dockazor-flow)</sub>
+### Dependency upgrade &nbsp; <sub>asks you once · [View file](./flows/community/dependency-upgrade.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/dependency-upgrade.dockazor-flow)</sub>
 Give it the dependency and version; get the upgrade with everything that uses it checked.
 <a href="./flows/community/dependency-upgrade.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/dependency-upgrade-dark.svg"><img alt="Dependency upgrade flow diagram" src="./diagrams/dependency-upgrade-light.svg"></picture></a>
 
-### Flaky test hunt &nbsp; <sub>asks you 2 times · [View file](./flows/community/flaky-test-hunt.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/flaky-test-hunt.dockazor-flow)</sub>
+### Flaky test hunt &nbsp; <sub>finishes on its own · [View file](./flows/community/flaky-test-hunt.dockazor-flow) · [Download](https://raw.githubusercontent.com/dockazor/agent-presets/main/flows/community/flaky-test-hunt.dockazor-flow)</sub>
 Give it the test that fails sometimes; get a stable test run repeatedly to prove it.
 <a href="./flows/community/flaky-test-hunt.dockazor-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="./diagrams/flaky-test-hunt-dark.svg"><img alt="Flaky test hunt flow diagram" src="./diagrams/flaky-test-hunt-light.svg"></picture></a>
 

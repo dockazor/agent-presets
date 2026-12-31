@@ -3,47 +3,39 @@ version: 1
 
 # Legacy module migration
 
-## Lock down behavior
+## Pin behavior
 id: baseline
 agent: any
 level: ask
 brief:
-    Map all callers and observable behaviors of the legacy module named in the goal. Add characterization tests that pin current outputs, side effects, and error cases without changing production code. Record the caller inventory and baseline test commands in .dockazor/context/flow/{run}/notes/migration.md.
+    Find every caller and observable behavior of the old module named in the goal. Run its tests, and add characterization tests for outputs, side effects and error cases that lack coverage. Do not change product code. Write .dockazor/context/flow/{run}/notes/migration.md with the caller list, baseline commands and the migration steps in order.
 
-## Confirm baseline
-id: baseline-check
-ask: Do the characterization tests cover the real behaviors that must survive migration?
-way back: to baseline, at most 2
-
-## Migrate incrementally
+## Migrate
 id: migrate
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/migration.md. Replace the legacy module step by step, keeping every commit green against the characterization tests and updating callers cleanly. Remove dead legacy code once replaced.
+    First check the safety net: break a behavior in .dockazor/context/flow/{run}/notes/migration.md in a temporary copy outside the worktree and see that a test fails. If none does, change nothing and send it back. Then replace the old module step by step in small green commits, updating callers and removing dead legacy code as you go. Do not weaken the baseline tests.
+way back: to baseline, at most 2
+when: breaking a behavior that callers rely on makes no baseline test fail
 
-## Parity reviews
-id: verify
-brief:
-    Review the migration against .dockazor/context/flow/{run}/notes/migration.md without editing files. Report any behavioral drift, broken caller, or leftover legacy code with file and line references.
-way back: to migrate, at most 2
-when: behavior diverges from the baseline, a caller breaks, or deprecated code remains behind
-
-### Behavioral parity
+## Check parity
 id: parity
+brief:
+    Compare the run's commits against .dockazor/context/flow/{run}/notes/migration.md. Change no files. Give exact file and line numbers for any mismatch, broken caller or leftover legacy code.
+way back: to migrate, at most 3
+when: behavior diverges from the baseline, a caller breaks, a test was weakened or dead legacy code stayed behind
+
+### Behavior
+id: behavior
 agent: any
 level: ask
 brief:
-    Compare return values, edge cases, error semantics, and performance characteristics against the pre-migration baseline.
+    Rerun the baseline commands and check return values, edge cases, error paths and performance against the old module. End with a report in chat: what moved, what ran and what was not checked.
 
-### Caller & cleanup check
+### Callers and cleanup
 id: callers
 agent: any
 level: ask
 brief:
-    Verify every caller, config entry, test fixture, and doc reference was updated and no orphaned legacy files remain.
-
-## Accept migration
-id: accept
-ask: Is the migration complete with full behavioral parity?
-way back: to migrate, at most 2
+    Trace every caller, config entry, test fixture and doc reference to confirm everything points to the new module and no orphaned legacy files remain.
