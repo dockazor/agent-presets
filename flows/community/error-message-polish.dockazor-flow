@@ -1,0 +1,33 @@
+dockazor-flow: 1
+version: 1
+goal: optional
+
+# Error message polish
+
+## Audit error paths
+id: audit
+agent: any
+level: ask
+brief:
+    Trace user-facing error paths in the requested scope (or main user workflows if no goal was given). Flag raw stack traces, system or git output leaked to users, vague messages, and dead ends that fail to say what to do next. Record each location and proposed copy in .dockazor/context/flow/{run}/notes/errors.md. Leave tracked files unchanged.
+
+## Rewrite errors and tests
+id: rewrite
+agent: any
+level: ask
+brief:
+    Update the error paths in .dockazor/context/flow/{run}/notes/errors.md so every error explains clearly what happened and what the user can do next, without exposing raw internals. Add or update tests verifying each error message and recovery path. Commit your work.
+
+## Review copy and recovery
+id: review
+agent: any
+level: ask
+brief:
+    Inspect every changed error path without editing files. Verify messages are concise, accurate, consistent with product vocabulary, and genuinely helpful when the error fires.
+way back: to rewrite, at most 2
+when: an error still leaks raw internals, misleads the user, or fails to name the next step
+
+## Accept error copy
+id: accept
+ask: Are the updated error messages clear, calm, and actionable?
+way back: to rewrite, at most 2

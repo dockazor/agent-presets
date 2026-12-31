@@ -1,0 +1,32 @@
+dockazor-flow: 1
+version: 1
+
+# Safe refactor
+
+## Capture behavior
+id: capture
+agent: any
+level: ask
+brief:
+    Identify the public boundary and representative callers of the code in scope. Run its tests. Add focused characterization tests for observable behavior that lacks coverage, including errors and side effects. Keep production code unchanged. Record the baseline commands and outcomes in .dockazor/context/flow/{run}/notes/refactor.md.
+
+## Restructure
+id: restructure
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/refactor.md. Simplify the named code in small, reviewable commits. Preserve public signatures, ordering and error semantics. Keep the baseline assertions intact and rerun them after each structural change. Explain which duplication or coupling was removed.
+
+## Compare behavior
+id: compare
+agent: any
+level: ask
+brief:
+    Compare callers and observable results before and after the run. Replay the baseline in .dockazor/context/flow/{run}/notes/refactor.md and check one edge case outside it. Review only. Identify any changed result, exception, side effect or weakened test with an example.
+way back: to restructure, at most 2
+when: the refactor changes observable behavior, weakens a baseline check, or leaves a caller broken
+
+## Accept refactor
+id: accept
+ask: Is the code easier to maintain with the original behavior preserved?
+way back: to restructure, at most 2

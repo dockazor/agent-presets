@@ -1,0 +1,37 @@
+dockazor-flow: 1
+version: 1
+
+# Flaky test hunt
+
+## Diagnose nondeterminism
+id: diagnose
+agent: any
+level: ask
+brief:
+    Inspect the flaky test and the code it exercises. Look for real root causes: wall-clock timers, sleeps, shared mutable state, port or temp-file collisions, unawaited promises, or execution-order dependence. Run repeated executions to reproduce the failure and document the exact mechanism in .dockazor/context/flow/{run}/notes/flake.md. Leave tracked files unchanged.
+
+## Confirm root cause
+id: cause-check
+ask: Does the diagnosis identify a concrete source of nondeterminism rather than a symptom?
+way back: to diagnose, at most 2
+
+## Fix deterministically
+id: fix
+agent: any
+level: ask
+brief:
+    Fix the root cause documented in .dockazor/context/flow/{run}/notes/flake.md. Replace sleeps and arbitrary timeouts with explicit synchronization, isolated fixtures, or controlled clocks. Never mask flakes with retries or looser assertions. Commit the fix.
+
+## Stress verify
+id: stress
+agent: any
+level: ask
+brief:
+    Run the fixed test repeatedly in isolation and alongside neighboring tests without editing files. Inspect the diff to confirm no retries, longer timeouts, or weakened assertions were introduced. Report exact run counts and pass rates in chat.
+way back: to fix, at most 2
+when: any repeated run fails, or the fix relies on sleeps, retries, or weakened assertions
+
+## Accept fix
+id: accept
+ask: Is the test now deterministic for the right reason?
+way back: to fix, at most 2

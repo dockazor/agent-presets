@@ -1,0 +1,37 @@
+dockazor-flow: 1
+version: 1
+
+# UI state completeness
+
+## Audit UI states
+id: audit
+agent: any
+level: ask
+brief:
+    Inspect the screen or component named in the goal across every real state: loading, empty, populated, validation error, network or backend failure, keyboard navigation, narrow viewport, and light/dark themes. List concrete gaps in .dockazor/context/flow/{run}/notes/ui-states.md. Leave tracked files unchanged.
+
+## Confirm gaps
+id: gaps-check
+ask: Which of these missing UI states should be built in this pass?
+way back: to audit, at most 2
+
+## Implement missing states
+id: implement
+agent: any
+level: ask
+brief:
+    Implement the approved states in .dockazor/context/flow/{run}/notes/ui-states.md using existing design tokens and UI primitives. Add interaction tests for error recovery, empty states, and keyboard access. Commit your work.
+
+## Review interaction and states
+id: review
+agent: any
+level: ask
+brief:
+    Verify every approved state in .dockazor/context/flow/{run}/notes/ui-states.md without editing files. Check for hardcoded colors, layout shifts, inaccessible controls, console errors, or dead-end failure states.
+way back: to implement, at most 2
+when: an approved state is missing, a token is bypassed, or keyboard/error recovery fails
+
+## Accept UI pass
+id: accept
+ask: Do all states look coherent and recover cleanly?
+way back: to implement, at most 2

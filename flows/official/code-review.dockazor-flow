@@ -1,0 +1,47 @@
+dockazor-flow: 1
+version: 1
+
+# Code review
+
+## Set review range
+id: range
+agent: any
+level: ask
+brief:
+    Resolve the goal's base and head to local commits and inspect the diff. Record both hashes, the changed surfaces and intended behavior in .dockazor/context/flow/{run}/notes/review-range.md. Summarize the exact hashes, scope and any ambiguous choices in chat. Leave tracked files unchanged.
+
+## Confirm range
+id: range-check
+ask: Are these the intended commits and review scope?
+way back: to range, at most 2
+
+## Inspect changes
+id: inspect
+brief:
+    Review only the range in .dockazor/context/flow/{run}/notes/review-range.md. For each introduced defect include severity, file and line, a triggering input, impact and a way to verify it. Distinguish open questions from demonstrated failures. Write only your assigned note, even when there are no findings.
+
+### Correctness
+id: correctness
+agent: any
+level: ask
+brief:
+    Trace state transitions, error handling and boundary values. Check data integrity across retries and cancellation. Write .dockazor/context/flow/{run}/notes/review-correctness.md.
+
+### Compatibility
+id: compatibility
+agent: any
+level: ask
+brief:
+    Trace callers, serialized data and configuration defaults across the change. Look for regressions in existing workflows and gaps in their tests. Write .dockazor/context/flow/{run}/notes/review-compatibility.md.
+
+## Validate findings
+id: validate
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/review-range.md, .dockazor/context/flow/{run}/notes/review-correctness.md and .dockazor/context/flow/{run}/notes/review-compatibility.md. Recheck each claim against the approved diff, discard false positives and merge duplicates. Present confirmed findings in chat by severity with precise locations and suggested tests, followed by open questions and coverage gaps. Say explicitly if none were confirmed. Leave the code unchanged.
+
+## Review findings
+id: accept
+ask: Are the confirmed findings actionable and the remaining uncertainties clear?
+way back: to inspect, at most 2

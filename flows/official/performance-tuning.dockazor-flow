@@ -1,0 +1,37 @@
+dockazor-flow: 1
+version: 1
+
+# Performance tuning
+
+## Measure baseline
+id: baseline
+agent: any
+level: ask
+brief:
+    Choose a representative local workload and one metric that reflects the goal. Measure repeated runs after warm-up and locate the cost in a profile or trace. Record the exact command, inputs, environment, raw samples, median and spread in .dockazor/context/flow/{run}/notes/baseline.md. Summarize the workload, metric, results and any missing measurements in chat. Leave tracked files unchanged.
+
+## Confirm benchmark
+id: benchmark-check
+ask: Does the measured workload represent the bottleneck you want to improve?
+way back: to baseline, at most 2
+
+## Optimize
+id: optimize
+agent: any
+level: ask
+brief:
+    Use .dockazor/context/flow/{run}/notes/baseline.md to target the measured cost. Change one variable at a time, preserve the workload and check output equivalence. Keep only changes with a repeatable gain. Explain any memory or complexity tradeoff and report an inconclusive result honestly.
+
+## Remeasure
+id: remeasure
+agent: any
+level: ask
+brief:
+    Rerun the workload from .dockazor/context/flow/{run}/notes/baseline.md under matching conditions and sample a small input too. Show before and after medians, spread, output checks and regressions in chat. Avoid edits. Distinguish an improvement from measurement noise.
+way back: to optimize, at most 1
+when: a retained change alters output, causes a measurable regression, or lacks a repeatable gain
+
+## Accept tradeoff
+id: accept
+ask: Do the measured gains justify the added cost and complexity?
+way back: to optimize, at most 1

@@ -1,0 +1,44 @@
+dockazor-flow: 1
+version: 1
+
+# Cross-provider PR gauntlet
+
+## Plan
+id: plan
+agent: any
+level: ask
+brief:
+    Inspect the affected code and write a short implementation plan to .dockazor/context/flow/{run}/notes/plan.md: exact files to touch, edge cases, tests to add, and what stays out of scope. Leave tracked files unchanged.
+
+## Build
+id: build
+agent: any
+level: ask
+brief:
+    Follow .dockazor/context/flow/{run}/notes/plan.md. Implement the change in small, logical commits with focused tests covering both happy and failure paths. Run the relevant checks and summarize what changed in chat.
+
+## Cross-provider reviews
+id: reviews
+brief:
+    Review all commits made during this run against .dockazor/context/flow/{run}/notes/plan.md. Leave code unchanged. For every issue report severity, file and line, triggering input, and expected behavior. Pick different agent providers for each reviewer when you run this flow.
+way back: to build, at most 3
+when: either reviewer finds a bug, regression, security risk, or missing edge case
+
+### Correctness & edge cases
+id: review-correctness
+agent: any
+level: ask
+brief:
+    Trace state transitions, error paths, concurrency, and boundary inputs. Flag weakened assertions, swallowed errors, or broken callers. Write findings to .dockazor/context/flow/{run}/notes/review-correctness.md.
+
+### Security & maintainability
+id: review-security
+agent: any
+level: ask
+brief:
+    Check untrusted inputs, shell or query boundaries, secret handling, resource leaks, and unnecessary complexity. Write findings to .dockazor/context/flow/{run}/notes/review-security.md.
+
+## Final sign-off
+id: accept
+ask: Have both independent reviews passed and is the branch ready to merge or open as a PR?
+way back: to build, at most 3

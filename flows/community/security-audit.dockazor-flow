@@ -1,0 +1,43 @@
+dockazor-flow: 1
+version: 1
+goal: optional
+
+# Security audit
+
+## Map attack surface
+id: map
+agent: any
+level: ask
+brief:
+    Identify the repository's trust boundaries, entry points, external inputs, subprocess calls, file access, auth checks, and secret handling. Write a concise scope map to .dockazor/context/flow/{run}/notes/surface.md. Leave tracked files unchanged.
+
+## Independent audits
+id: audit
+brief:
+    Inspect only the surfaces in .dockazor/context/flow/{run}/notes/surface.md. Leave tracked files unchanged. For each finding provide severity, exact file and line, a concrete exploit or failure scenario, and a proposed fix.
+
+### Access & auth boundaries
+id: auth-audit
+agent: any
+level: ask
+brief:
+    Check authentication, authorization, privilege boundaries, session handling, and tenant or workspace isolation. Write findings to .dockazor/context/flow/{run}/notes/audit-auth.md.
+
+### Input & execution safety
+id: input-audit
+agent: any
+level: ask
+brief:
+    Check command execution, path traversal, deserialization, SQL or template injection, SSRF, and accidental leakage of secrets in logs or errors. Write findings to .dockazor/context/flow/{run}/notes/audit-input.md.
+
+## Verify and rank findings
+id: triage
+agent: any
+level: ask
+brief:
+    Read surface.md, audit-auth.md, and audit-input.md in .dockazor/context/flow/{run}/notes/. Recheck every finding against the actual code, discard false positives, deduplicate overlaps, and present a severity-ranked report in chat with concrete remediation steps. Leave tracked files unchanged.
+
+## Review security report
+id: accept
+ask: Are the verified findings clear and actionable?
+way back: to audit, at most 1

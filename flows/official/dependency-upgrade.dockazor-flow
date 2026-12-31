@@ -1,0 +1,37 @@
+dockazor-flow: 1
+version: 1
+
+# Dependency upgrade
+
+## Assess impact
+id: assess
+agent: any
+level: ask
+brief:
+    Identify the current and requested versions, direct consumers, runtime requirements and breaking changes using available release notes and local manifests. Write .dockazor/context/flow/{run}/notes/upgrade.md with the proposed version, unknowns, compatibility checks and rollback steps. Summarize the proposed version, risks and rollback plan in chat. Leave all dependencies, manifests and lockfiles unchanged for the Upgrade step.
+
+## Approve version
+id: version-check
+ask: Is this version appropriate for the supported runtimes and rollback plan?
+way back: to assess, at most 2
+
+## Upgrade
+id: upgrade
+agent: any
+level: ask
+brief:
+    Follow .dockazor/context/flow/{run}/notes/upgrade.md using the repository's package manager and pinning policy. Limit updates to the approved dependency, required transitives and necessary caller changes. Regenerate the lockfile with project tooling where applicable. Run the affected builds and tests. Leave publishing to the maintainer.
+
+## Check consumers
+id: consumers
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/upgrade.md and inspect the manifest and lockfile diff for unrelated churn. Verify the resolved version, peer constraints and one real consumer path. List any unsupported runtime checks explicitly. Review without changing files.
+way back: to upgrade, at most 2
+when: the resolution diverges from the approved version, a supported consumer breaks, or unrelated packages changed unnecessarily
+
+## Accept upgrade
+id: accept
+ask: Are the dependency changes scoped and the affected consumers working?
+way back: to upgrade, at most 2

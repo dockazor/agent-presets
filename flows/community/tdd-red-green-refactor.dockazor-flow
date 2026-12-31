@@ -1,0 +1,44 @@
+dockazor-flow: 1
+version: 1
+
+# TDD red-green-refactor
+
+## Write failing tests
+id: red
+agent: any
+level: ask
+brief:
+    Translate the goal into focused, deterministic tests at the public boundary covering expected behavior and at least one failure case. Run the new tests to confirm they fail for the right reason. Leave production code unchanged and record the failing command and output in .dockazor/context/flow/{run}/notes/tdd.md.
+
+## Confirm test spec
+id: red-check
+ask: Do the failing tests accurately specify the behavior you want?
+way back: to red, at most 2
+
+## Make tests pass
+id: green
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/tdd.md. Write the smallest clean implementation that makes the new tests and neighboring suite pass without weakening or modifying the test assertions. Commit your work.
+
+## Refactor cleanly
+id: refactor
+agent: any
+level: ask
+brief:
+    Improve clarity and remove duplication introduced in the previous step while keeping all tests green and public behavior identical. Keep commits focused.
+
+## Audit assertions
+id: audit
+agent: any
+level: ask
+brief:
+    Inspect the diff from the first commit to now without editing files. Verify no test assertion was weakened, skipped, or bypassed with mocks, and check one edge case beyond the new tests.
+way back: to green, at most 2
+when: a test was weakened, a failure path was skipped, or behavior breaks on a nearby edge case
+
+## Accept implementation
+id: accept
+ask: Is the implementation clean, well-tested, and ready to merge?
+way back: to green, at most 2

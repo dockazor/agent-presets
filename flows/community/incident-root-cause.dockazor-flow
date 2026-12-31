@@ -1,0 +1,44 @@
+dockazor-flow: 1
+version: 1
+
+# Incident root cause
+
+## Isolate root cause
+id: isolate
+agent: any
+level: ask
+brief:
+    Trace the incident details in the goal through code paths, error handling, and recent git history. Separate the immediate trigger from underlying contributing causes. Write a crisp timeline and diagnosis to .dockazor/context/flow/{run}/notes/incident.md. Leave tracked files unchanged.
+
+## Confirm diagnosis
+id: diagnosis-check
+ask: Does the diagnosis match what happened in production?
+way back: to isolate, at most 2
+
+## Write hotfix and test
+id: hotfix
+agent: any
+level: ask
+brief:
+    Add a regression test reproducing the exact failure from .dockazor/context/flow/{run}/notes/incident.md, then apply the smallest safe fix. Run the affected tests and commit cleanly.
+
+## Check blast radius
+id: verify
+agent: any
+level: ask
+brief:
+    Review the hotfix diff without editing files. Check for unintended side effects on adjacent flows, verify the regression test fails without the fix, and confirm the rollback path is clean.
+way back: to hotfix, at most 2
+when: the fix risks regressions in adjacent paths, misses the root cause, or lacks a solid regression test
+
+## Draft post-mortem
+id: postmortem
+agent: any
+level: ask
+brief:
+    Write a blameless post-mortem draft in .dockazor/context/flow/{run}/notes/postmortem.md covering impact, timeline, root cause, fix applied, and concrete follow-up preventions. Leave tracked files unchanged.
+
+## Accept incident package
+id: accept
+ask: Are the hotfix, regression test, and post-mortem draft ready?
+way back: to hotfix, at most 2

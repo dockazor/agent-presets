@@ -1,0 +1,43 @@
+dockazor-flow: 1
+version: 1
+goal: optional
+
+# Repo architecture brief
+
+## Scope the repository
+id: scope
+agent: any
+level: ask
+brief:
+    Identify the repository layout, package manifests, languages, and the subsystem named in the goal (or the main application if no goal was given). Write a short orientation note to .dockazor/context/flow/{run}/notes/scope.md for the parallel explorers. Leave tracked files unchanged.
+
+## Explore codebase
+id: explore
+brief:
+    Read .dockazor/context/flow/{run}/notes/scope.md and inspect the repository without modifying any tracked files. Cite exact file paths and symbols for every claim.
+
+### Entrypoints & modules
+id: modules
+agent: any
+level: ask
+brief:
+    Map top-level packages, build and test commands, runtime entrypoints, and module boundaries. Write findings to .dockazor/context/flow/{run}/notes/arch-modules.md.
+
+### State & data flow
+id: data-flow
+agent: any
+level: ask
+brief:
+    Trace how requests, events, persisted state, and external boundaries move through the system end to end. Write findings to .dockazor/context/flow/{run}/notes/arch-data.md.
+
+## Synthesize one-page brief
+id: synthesize
+agent: any
+level: ask
+brief:
+    Read scope.md, arch-modules.md, and arch-data.md in .dockazor/context/flow/{run}/notes/. Produce a clear, concise architecture brief in chat covering key directories, core invariants, end-to-end data flow, and where to make common changes—with exact file references. Leave tracked files unchanged.
+
+## Review brief
+id: accept
+ask: Does this brief give you a clear, accurate map of the codebase?
+way back: to synthesize, at most 1

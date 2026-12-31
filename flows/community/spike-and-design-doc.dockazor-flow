@@ -1,0 +1,54 @@
+dockazor-flow: 1
+version: 1
+
+# Spike and design doc
+
+## Frame the problem
+id: frame
+agent: any
+level: ask
+brief:
+    Read the goal against the current codebase without modifying tracked files. Write .dockazor/context/flow/{run}/notes/problem.md listing the constraints, existing interfaces that matter, non-goals, and evaluation criteria for comparing approaches.
+
+## Explore two approaches
+id: explore
+brief:
+    Read .dockazor/context/flow/{run}/notes/problem.md and research the real codebase without modifying any tracked files. Ground every claim in actual file paths, constraints, and measurements.
+
+### Minimalist approach
+id: approach-a
+agent: any
+level: ask
+brief:
+    Propose the simplest, lowest-risk design that reuses existing abstractions. Write architecture, tradeoffs, failure modes, and migration cost to .dockazor/context/flow/{run}/notes/approach-a.md.
+
+### Clean-slate approach
+id: approach-b
+agent: any
+level: ask
+brief:
+    Propose the cleanest long-term architecture if you optimize for clarity and extensibility rather than minimal diff. Write architecture, tradeoffs, failure modes, and migration cost to .dockazor/context/flow/{run}/notes/approach-b.md.
+
+## Compare and recommend
+id: compare
+agent: any
+level: ask
+brief:
+    Read problem.md, approach-a.md, and approach-b.md in .dockazor/context/flow/{run}/notes/. Present a candid side-by-side comparison table (complexity, risk, reversibility, maintenance cost) and recommend one clear path—or a concrete hybrid—in .dockazor/context/flow/{run}/notes/design.md and in chat. Leave tracked files unchanged.
+
+## Choose direction
+id: decide
+ask: Which approach should become the implementation plan?
+way back: to compare, at most 2
+
+## Write implementation plan
+id: plan
+agent: any
+level: ask
+brief:
+    Turn the chosen direction from .dockazor/context/flow/{run}/notes/design.md into an ordered, testable implementation plan in .dockazor/context/flow/{run}/notes/plan.md naming exact files, interfaces, and verification steps. Leave tracked files unchanged.
+
+## Approve plan
+id: accept
+ask: Is the implementation plan crisp and ready to build?
+way back: to plan, at most 2

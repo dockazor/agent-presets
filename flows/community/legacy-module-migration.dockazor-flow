@@ -1,0 +1,49 @@
+dockazor-flow: 1
+version: 1
+
+# Legacy module migration
+
+## Lock down behavior
+id: baseline
+agent: any
+level: ask
+brief:
+    Map all callers and observable behaviors of the legacy module named in the goal. Add characterization tests that pin current outputs, side effects, and error cases without changing production code. Record the caller inventory and baseline test commands in .dockazor/context/flow/{run}/notes/migration.md.
+
+## Confirm baseline
+id: baseline-check
+ask: Do the characterization tests cover the real behaviors that must survive migration?
+way back: to baseline, at most 2
+
+## Migrate incrementally
+id: migrate
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/migration.md. Replace the legacy module step by step, keeping every commit green against the characterization tests and updating callers cleanly. Remove dead legacy code once replaced.
+
+## Parity reviews
+id: verify
+brief:
+    Review the migration against .dockazor/context/flow/{run}/notes/migration.md without editing files. Report any behavioral drift, broken caller, or leftover legacy code with file and line references.
+way back: to migrate, at most 2
+when: behavior diverges from the baseline, a caller breaks, or deprecated code remains behind
+
+### Behavioral parity
+id: parity
+agent: any
+level: ask
+brief:
+    Compare return values, edge cases, error semantics, and performance characteristics against the pre-migration baseline.
+
+### Caller & cleanup check
+id: callers
+agent: any
+level: ask
+brief:
+    Verify every caller, config entry, test fixture, and doc reference was updated and no orphaned legacy files remain.
+
+## Accept migration
+id: accept
+ask: Is the migration complete with full behavioral parity?
+way back: to migrate, at most 2
