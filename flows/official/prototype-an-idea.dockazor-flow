@@ -8,44 +8,44 @@ id: frame
 agent: any
 level: ask
 brief:
-    Write .dockazor/context/flow/{run}/notes/idea.md with who this is for, what they need to do, the one question the prototype must answer and the one task a person should be able to try. Define three clearly different approaches, A, B and C; differences in color or wording alone do not count. Give each its own folder under prototypes/ in the project, with a short shared name for the idea, and use the same example data in all three. Mark all example data as invented. Change no tracked files.
+    Write .dockazor/context/flow/{run}/notes/idea.md with the target user, core task, key question to answer, and three structurally distinct approaches (A, B, C — not cosmetic variants). Assign each a subfolder under prototypes/<slug>/ sharing the same clearly marked fixture data. Leave tracked files unchanged.
 
 ## Build versions
 id: build
 brief:
-    Read .dockazor/context/flow/{run}/notes/idea.md and build only your own version, only in its folder. Make the main task work from start to finish and fake the rest. Keep it quick to throw away: no changes to product code, no real accounts, data or paid services. Reuse the product's look where it exists. Add a README.md in your folder with how to open it and what is faked. If the person sent notes back, apply those about your version.
+    Read .dockazor/context/flow/{run}/notes/idea.md and implement only your assigned approach inside its folder under prototypes/. Make the primary flow work end to end and stub external services, auth, and persistence. Match existing UI conventions where present, add a README.md with run instructions and stubs, and apply any review feedback for your variant. Leave tracked product files untouched.
 
 ### Version A
 id: version-a
 agent: any
 level: ask
 brief:
-    Build approach A.
+    Implement approach A.
 
 ### Version B
 id: version-b
 agent: any
 level: ask
 brief:
-    Build approach B.
+    Implement approach B.
 
 ### Version C
 id: version-c
 agent: any
 level: ask
 brief:
-    Build approach C.
+    Implement approach C.
 
 ## Try them
 id: try
 agent: any
 level: ask
 brief:
-    Open each version from its README.md and do the task in .dockazor/context/flow/{run}/notes/idea.md as its intended user. Change no files. Compare in chat: how to open each, what it does best, where a person gets stuck, what is faked and what it would take to build for real. Recommend one version, or a combination, and say how it answers the question.
+    Run each prototype from its README.md and exercise the target task in .dockazor/context/flow/{run}/notes/idea.md. Leave files unchanged. Compare them in chat: launch steps, strengths, friction points, stubbed boundaries, and engineering cost to productionize. Recommend one approach or a hybrid.
 way back: to build, at most 2
-when: a version does not open, its main task cannot be finished, or two versions are nearly the same
+when: a prototype fails to launch, the core task breaks, or two approaches are functionally identical
 
 ## Choose
 id: choose
-ask: Does one version answer the question? To change or combine versions, send it back with a note.
+ask: Does one prototype answer the question? Approve to finish, or send back feedback to iterate or combine approaches.
 way back: to build, at most 3

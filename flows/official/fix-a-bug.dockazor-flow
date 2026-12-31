@@ -8,29 +8,29 @@ id: reproduce
 agent: any
 level: ask
 brief:
-    Trace the reported problem to a specific input and code path, and reduce it to the smallest local example. Write .dockazor/context/flow/{run}/notes/bug.md with the setup, the steps, the expected and actual result and the likely cause. Nobody is waiting to answer questions: take the most likely reading of the report and record it. If you cannot reproduce it, record what you tried and what evidence is missing. Change no tracked files.
+    Trace the reported failure to a concrete input and code path, and reduce it to a minimal local repro. Write .dockazor/context/flow/{run}/notes/bug.md with setup, steps, expected vs. actual output, and likely root cause. Record any assumptions made from the report; if unreproducible, log what was tried and what evidence is missing. Leave tracked files unchanged.
 
 ## Write a failing test
 id: test
 agent: any
 level: ask
 brief:
-    Run the example in .dockazor/context/flow/{run}/notes/bug.md yourself and compare it with the problem in the goal. Turn it into a test and check that it fails for the reported reason. Do not fix the bug. Add to .dockazor/context/flow/{run}/notes/bug.md how to run the test. If the problem could not be reproduced and nothing sensible is left to try, write no test, say so and let the run go on.
+    Run the repro in .dockazor/context/flow/{run}/notes/bug.md and confirm it matches the reported failure. Turn it into a focused test that fails for that exact cause without fixing production code, and add the test command to .dockazor/context/flow/{run}/notes/bug.md. If unreproducible with no viable leads left, skip writing a test and state why.
 way back: to reproduce, at most 2
-when: the example shows a different problem than the one reported, or an obvious way to reproduce it was not tried
+when: the repro demonstrates a different bug than reported, or an obvious reproduction path was skipped
 
 ## Fix
 id: fix
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/bug.md and fix the cause, not the symptom, until its test passes. Do not weaken the test. Look for the same mistake nearby and fix it only where the cause is the same. Run the neighboring tests. If there is no failing test, change nothing and say why.
+    Read .dockazor/context/flow/{run}/notes/bug.md and fix the root cause—not the symptom—until the new test passes. Do not weaken assertions. Check for the same root cause nearby and run affected suites. If no failing test exists, leave code unchanged and explain why.
 
 ## Verify
 id: verify
 agent: any
 level: ask
 brief:
-    Replay the case in .dockazor/context/flow/{run}/notes/bug.md on the final commit and try a nearby valid input. Check that the test was not weakened and that no error is hidden, and run the project's affected tests. Change no files. End with a report in chat: the cause, the fix, the proof and what was not checked. If nothing was changed, say what evidence is missing.
+    Replay the repro from .dockazor/context/flow/{run}/notes/bug.md on the final commit alongside a nearby valid case. Check the diff for weakened tests or swallowed errors and run affected suites. Leave files unchanged. Report root cause, fix, verification output, and unchecked areas in chat.
 way back: to fix, at most 3
-when: a fix was made and the problem remains, a nearby case breaks, or the test was weakened
+when: the bug persists, a nearby case regresses, or the regression test was weakened

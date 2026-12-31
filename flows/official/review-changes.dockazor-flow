@@ -9,37 +9,37 @@ id: range
 agent: any
 level: ask
 brief:
-    Find the commits to review. Use the base and head in the goal; without them, review this branch from where it left the project's main branch. Write .dockazor/context/flow/{run}/notes/range.md with both full commit hashes, the changed areas and what the change is meant to do. State the range in chat and say if you had to choose it. Change no tracked files.
+    Resolve the commit range to audit from the goal, defaulting to the current branch since its merge-base with main. Write .dockazor/context/flow/{run}/notes/range.md with full base and head SHAs, touched areas, and intended behavior. Report the chosen range in chat. Leave tracked files unchanged.
 
 ## Inspect
 id: inspect
 brief:
-    Review only the range in .dockazor/context/flow/{run}/notes/range.md. Report problems the change introduces, not older ones. For each give severity, file and line, the input that triggers it, the effect and how to verify it. Keep open questions apart from demonstrated problems. Change no tracked files. Write your own note even when you find nothing.
+    Audit only the commit range in .dockazor/context/flow/{run}/notes/range.md. Report newly introduced defects, not pre-existing tech debt. For each finding provide severity, file and line, trigger input, impact, and verification steps; keep open questions separate from confirmed bugs. Leave tracked files unchanged and write your note even if clean.
 
 ### Intent and tests
 id: intent
 agent: any
 level: ask
 brief:
-    Check that the change does what it is meant to do and nothing unrelated. Run the affected tests and look for behavior they miss. Write .dockazor/context/flow/{run}/notes/intent.md.
+    Verify the diff matches its stated intent without unrelated churn. Run affected tests and flag missing coverage for changed paths. Write .dockazor/context/flow/{run}/notes/intent.md.
 
 ### Correctness
 id: correctness
 agent: any
 level: ask
 brief:
-    Look at logic, state, error handling, boundary values, saved data and everything that calls the changed code. Write .dockazor/context/flow/{run}/notes/correctness.md.
+    Inspect control flow, state transitions, error handling, boundary conditions, persisted data, and downstream callers. Write .dockazor/context/flow/{run}/notes/correctness.md.
 
 ### Security
 id: security
 agent: any
 level: ask
 brief:
-    Look at untrusted input, permissions, secrets, file and network access, and new dependencies. Show how each problem could be reached. Write .dockazor/context/flow/{run}/notes/security.md.
+    Audit untrusted input, auth and permissions, secret handling, filesystem and network boundaries, and new dependencies, with concrete reachability paths. Write .dockazor/context/flow/{run}/notes/security.md.
 
 ## Confirm findings
 id: confirm
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/range.md, .dockazor/context/flow/{run}/notes/intent.md, .dockazor/context/flow/{run}/notes/correctness.md and .dockazor/context/flow/{run}/notes/security.md. Try to disprove each finding against the code. Drop those that do not hold and merge duplicates. Change no tracked files. End with a report in chat: whether the change is ready, confirmed problems by severity with a suggested fix and test, open questions, and what was not reviewed. Say plainly if there are no problems.
+    Read .dockazor/context/flow/{run}/notes/range.md, .dockazor/context/flow/{run}/notes/intent.md, .dockazor/context/flow/{run}/notes/correctness.md, and .dockazor/context/flow/{run}/notes/security.md. Try to disprove each finding directly against the code, drop false positives, and deduplicate. Leave tracked files unchanged. Report merge readiness, confirmed issues by severity with suggested fixes and tests, open questions, and unreviewed areas in chat.

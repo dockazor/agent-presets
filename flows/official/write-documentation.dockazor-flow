@@ -8,13 +8,13 @@ id: write
 agent: any
 level: ask
 brief:
-    Identify the reader, where they start and what they want to achieve. Check how it works in the code, not only in older docs. Update the page that already covers it, or add one where the project keeps docs. Give what is needed first, the steps, one small worked example, what the reader should see and how to recover from the likeliest error. Use safe example values. Change no code.
+    Identify the target audience, prerequisites, and task outcome. Verify exact behavior directly in code rather than older docs. Update the existing doc page or create one in the repo's docs tree with prerequisites, step-by-step instructions, a minimal working example using safe dummy values, expected output, and recovery for the likeliest error. Leave product code unchanged.
 
 ## Follow the guide
 id: follow
 agent: any
 level: ask
 brief:
-    Be a first-time reader who knows only what the page says. Follow it in a temporary folder outside the project and compare what you see with what it promises. Skip steps that would publish, delete, pay or contact someone, and list them as not checked. Then check its links, its names against the product and the pages around it for contradictions. Change no files in the project. End with a report in chat: the pages changed, whether a new reader reaches the result and what was not checked.
+    Execute the guide cold in a temp directory outside the repo using only what is written, verifying actual output against every claim. Skip destructive, billing, or external publishing steps and list them as unverified. Audit links, symbol names, and neighboring pages for contradictions. Leave repo files unchanged. Report edited pages, verification results, and skipped steps in chat.
 way back: to write, at most 3
-when: a step is missing, fails or can be read two ways, a link or name is wrong, or the result differs from the page
+when: a step fails, is missing or ambiguous, a link or symbol name is wrong, or output diverges from the doc

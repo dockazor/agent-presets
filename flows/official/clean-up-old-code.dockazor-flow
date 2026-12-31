@@ -8,22 +8,22 @@ id: capture
 agent: any
 level: ask
 brief:
-    Work out what the code in the goal does today, who calls it and why its odd parts are there, using its history. Run its tests, and add tests for behavior that has none, including errors and side effects. Record today's behavior even where it looks wrong. Write .dockazor/context/flow/{run}/notes/cleanup.md with the callers, the commands and their results, suspected bugs and the simplifications you propose, in order. Do not change product code.
+    Inspect the target code, its callers, and git history to understand existing invariants and edge cases. Run current tests and add characterization tests for uncovered behavior, error paths, and side effects—recording actual behavior even where quirky. Write .dockazor/context/flow/{run}/notes/cleanup.md with callers, baseline commands, suspected bugs to defer, and ordered simplification steps. Leave production code unchanged.
 
 ## Clean up
 id: cleanup
 agent: any
 level: ask
 brief:
-    First check the safety net: break a few of the behaviors in .dockazor/context/flow/{run}/notes/cleanup.md in a temporary copy outside the worktree and see that a test fails for each. If one does not, change nothing and send it back. Then follow .dockazor/context/flow/{run}/notes/cleanup.md in small commits, each of which works. Remove duplication, unused code and needless layers. Keep public interfaces, saved data, order and errors as they are. Do not edit the tests that record today's behavior. Prove code is unused before deleting it. Leave suspected bugs for a separate fix.
+    Verify the safety net first by mutating key behaviors from .dockazor/context/flow/{run}/notes/cleanup.md in a temp copy outside the worktree to confirm baseline tests fail; if they pass, stop and send it back. Apply the planned simplifications in small green commits, removing dead code, duplication, and indirection while preserving public APIs, storage formats, ordering, and errors. Keep characterization tests intact and leave unrelated bugs for a separate fix.
 way back: to capture, at most 2
-when: breaking a behavior that callers rely on makes no test fail
+when: mutating caller-visible behavior fails to break any characterization test
 
 ## Compare
 id: compare
 agent: any
 level: ask
 brief:
-    Compare behavior before and after the run with the commands in .dockazor/context/flow/{run}/notes/cleanup.md, and check the callers and one case outside the tests. Judge whether the code is really simpler. Change no files. End with a report in chat: what is simpler, what was removed, the proof that behavior is the same, the suspected bugs left alone and what was not checked.
+    Re-run baseline commands from .dockazor/context/flow/{run}/notes/cleanup.md, inspect callers, and spot-check an edge case outside the suite. Verify the result is genuinely simpler. Leave files unchanged. Report simplifications, removed code, parity evidence, deferred bugs, and unchecked areas in chat.
 way back: to cleanup, at most 3
-when: behavior changed, a test was weakened, a caller broke or the code is not simpler
+when: observable behavior changed, a characterization test was weakened, a caller broke, or complexity did not decrease

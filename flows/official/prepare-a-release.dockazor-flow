@@ -9,39 +9,39 @@ id: candidate
 agent: any
 level: ask
 brief:
-    Identify the commit to release and the previous release. Use the goal; without one, take the current commit and the latest release tag. Write .dockazor/context/flow/{run}/notes/candidate.md with both full hashes, the changes between them, the supported platforms and the checks this project requires. State the range in chat and say if you had to choose it. Change no tracked files.
+    Identify the candidate commit and previous release tag from the goal, defaulting to HEAD and the latest release tag. Write .dockazor/context/flow/{run}/notes/candidate.md with full SHAs, commit delta, target platforms, and required release checks. State the range in chat. Leave tracked files unchanged.
 
 ## Prepare
 id: prepare
 brief:
-    Work only from the range in .dockazor/context/flow/{run}/notes/candidate.md. Change no tracked files. Never tag, push, publish or deploy.
+    Work strictly from the range in .dockazor/context/flow/{run}/notes/candidate.md. Leave tracked files unchanged. Never tag, push, publish, or deploy.
 
 ### Run checks
 id: checks
 agent: any
 level: ask
 brief:
-    Run the tests, build and other checks the project requires on the candidate commit. Where it can be done locally, also update from the previous release with existing data. Write .dockazor/context/flow/{run}/notes/checks.md with each command, its result, the relevant part of each failure and what was skipped with the reason.
+    Execute the repo's required tests, build, and release checks on the candidate commit, plus a local upgrade test against prior-version state where feasible. Write .dockazor/context/flow/{run}/notes/checks.md with commands, pass/fail results, failure excerpts, and skipped checks with reasons.
 
 ### Plan the rollout
 id: rollout
 agent: any
 level: ask
 brief:
-    Look for data migrations, changed settings and anything that breaks older versions. Write .dockazor/context/flow/{run}/notes/rollout.md with the steps to release, what to check right after, when to roll back, how, and what cannot be undone.
+    Inspect migrations, config changes, and backward-compatibility risks. Write .dockazor/context/flow/{run}/notes/rollout.md with deploy steps, post-release verification, rollback triggers, rollback procedure, and irreversible steps.
 
 ### Write release notes
 id: notes
 agent: any
 level: ask
 brief:
-    Write .dockazor/context/flow/{run}/notes/release-notes.md for the people who use the product. Lead with what they can do now, then fixes, then anything they must do. Use the product's names and follow earlier notes. Leave out internal work, and claim only what the code in the range does.
+    Draft user-facing release notes in .dockazor/context/flow/{run}/notes/release-notes.md following prior release conventions: new capabilities, bug fixes, and required migration actions. Exclude internal refactors and claim only what the commit range ships.
 
 ## Recommend
 id: recommend
 agent: any
 level: ask
 brief:
-    Read .dockazor/context/flow/{run}/notes/candidate.md, .dockazor/context/flow/{run}/notes/checks.md, .dockazor/context/flow/{run}/notes/rollout.md and .dockazor/context/flow/{run}/notes/release-notes.md. Confirm that the checks ran on the candidate commit and that each release note is true. Change no tracked files. In chat, start with Go or Hold and the reason, then blockers, checks not done, how to roll back and the full release notes. Recommend Hold when a required check failed or did not run. Release nothing.
+    Audit .dockazor/context/flow/{run}/notes/candidate.md, .dockazor/context/flow/{run}/notes/checks.md, .dockazor/context/flow/{run}/notes/rollout.md, and .dockazor/context/flow/{run}/notes/release-notes.md. Confirm all checks ran against the candidate SHA and every release-note claim matches the diff. Leave tracked files unchanged. Lead your chat report with Go or Hold and rationale, followed by blockers, skipped checks, rollback steps, and final release notes. Recommend Hold if any required check failed or did not run.
 way back: to prepare, at most 2
-when: a check ran on another commit, a release note is not true or the rollback plan is missing
+when: a check ran on the wrong commit, a release note is inaccurate, or the rollback plan is missing
