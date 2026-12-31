@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Dockazor desktop app questions or private feedback
+    url: https://www.dockazor.com/contact/
+    about: We handle Dockazor desktop app questions, issues, and security reports privately—please use our contact page instead of GitHub Issues.
   - name: Share a custom flow or agent pairing (Discussions)
     url: https://github.com/dockazor/agent-flows/discussions
-    about: Show how you pair agents, share a .dockazor-flow snippet, or ask workflow questions.
+    about: Show how you pair agents or share a .dockazor-flow snippet with other developers.
   - name: Dockazor Flows documentation
     url: https://www.dockazor.com/docs/flows/
     about: Learn how to design, run, export, and import flows in Dockazor.
-  - name: Dockazor desktop app support or security report
-    url: https://www.dockazor.com/contact/
-    about: Questions, bug reports, or security reports for the Dockazor desktop app itself.

@@ -1,21 +1,25 @@
 name: Request a flow
-description: Suggest a new multi-agent workflow you want as a .dockazor-flow
+description: Suggest a new multi-agent workflow to add as a .dockazor-flow file
 title: "[Flow request]: "
 labels: ["flow-request"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is only for `.dockazor-flow` workflow files—not for Dockazor app issues or feature requests. For anything about the Dockazor desktop app, please write to us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
   - type: textarea
     id: task
     attributes:
       label: What engineering task should this flow handle?
-      description: Describe the real job you run repeatedly (e.g. upgrading a framework, triaging sentry issues, reviewing migrations).
-      placeholder: "Example: Given a failing CI log, isolate the root cause, write a regression test, fix it, and have a second agent verify."
+      description: Describe the repeatable workflow you want as a `.dockazor-flow` file (e.g. upgrading a framework, reviewing migrations, triaging flaky tests).
+      placeholder: "Example: Given a failing test, isolate the nondeterminism, fix it cleanly, and have a second agent verify."
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Rough steps you imagine (optional)
-      description: Agent steps, side-by-side reviews, shell commands, or human checkpoints.
+      description: Agent steps, side-by-side reviews, commands, or human checkpoints.
       placeholder: "1. Diagnose\n2. Human check\n3. Fix\n4. Parallel review (way back to Fix)"
   - type: input
     id: agents

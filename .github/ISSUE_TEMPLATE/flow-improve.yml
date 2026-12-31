@@ -1,24 +1,23 @@
-name: Improve a flow or report a bug
-description: Flag a confusing brief, broken step, diagram issue, or validator bug
-title: "[Flow]: "
-labels: ["improvement"]
+name: Suggest a flow edit
+description: Propose clearer wording, better steps, or a diagram fix for a flow in this repo
+title: "[Flow edit]: "
+labels: ["flow-edit"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is only for `.dockazor-flow` workflow files—not for Dockazor app bug reports. For anything about the Dockazor desktop app itself, please contact us privately at [dockazor.com/contact](https://www.dockazor.com/contact/).
   - type: input
     id: flow
     attributes:
-      label: Which flow or file?
+      label: Which flow file in this repo?
       placeholder: "e.g. flows/community/tdd-red-green-refactor.dockazor-flow"
-    validations:
-      required: true
-  - type: textarea
-    id: problem
-    attributes:
-      label: What felt off or broke?
-      description: What happened when you read or ran it in Dockazor?
     validations:
       required: true
   - type: textarea
     id: suggestion
     attributes:
-      label: Suggested change (optional)
-      description: Feel free to propose clearer wording or a better step order.
+      label: What should change and why?
+      description: Suggest clearer wording, a better step order, or a missing handoff note.
+    validations:
+      required: true
