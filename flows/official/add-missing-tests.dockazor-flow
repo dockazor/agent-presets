@@ -1,0 +1,27 @@
+dockazor-flow: 1
+version: 1
+
+# Add missing tests
+
+## Find gaps
+id: gaps
+agent: any
+level: ask
+brief:
+    Compare the behavior in the goal with the tests that protect it. Write .dockazor/context/flow/{run}/notes/gaps.md with the uncovered cases that would hurt most if they broke, worst first, at most ten. For each give the input, the expected result and the mistake a test should catch. Include failures and boundary values. Change no tracked files.
+
+## Add tests
+id: add
+agent: any
+level: ask
+brief:
+    Write the tests in .dockazor/context/flow/{run}/notes/gaps.md through the smallest public interface that shows the behavior. Use local data and controlled time. Do not change product code. Run them alone and with their neighbors. If a test uncovers a real bug, do not commit a failing test or weaken it: record the case and its result in .dockazor/context/flow/{run}/notes/bugs.md.
+
+## Challenge tests
+id: challenge
+agent: any
+level: ask
+brief:
+    For each case in .dockazor/context/flow/{run}/notes/gaps.md, introduce its mistake in a temporary copy outside the worktree and see that the test fails. Look for mocks that skip the behavior, and run the tests repeatedly and in another order where possible. Change no files. End with a report in chat: what is protected now, the real bugs in .dockazor/context/flow/{run}/notes/bugs.md if it exists, and the gaps that remain.
+way back: to add, at most 3
+when: a test does not catch its mistake, gives different results between runs or depends on the order

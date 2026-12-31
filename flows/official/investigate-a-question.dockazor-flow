@@ -1,0 +1,46 @@
+dockazor-flow: 1
+version: 1
+
+# Investigate a question
+
+## Frame the question
+id: frame
+agent: any
+level: ask
+brief:
+    Write .dockazor/context/flow/{run}/notes/question.md with the decision to make, what a good answer must satisfy, the limits the project sets and the options worth comparing, including doing nothing. Nobody is waiting to answer questions: record the reading of the goal you chose. Change no tracked files.
+
+## Research
+id: research
+brief:
+    Read .dockazor/context/flow/{run}/notes/question.md and research every option on your own. For each, look for how it fails as well as how it works. Give a file and line or a link for each fact, with the date where it matters, and mark what you could not confirm. Change no tracked files.
+
+### Inside the project
+id: inside
+agent: any
+level: ask
+brief:
+    Look in the code, its history and its docs: how it works now, what each option would touch and what was tried before. Write .dockazor/context/flow/{run}/notes/inside.md.
+
+### Outside the project
+id: outside
+agent: any
+level: ask
+brief:
+    Look at official documentation, known limits, costs and the experience of others. If you have no web access, say so and do not present memory as fact. Write .dockazor/context/flow/{run}/notes/outside.md.
+
+## Recommend
+id: recommend
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/question.md, .dockazor/context/flow/{run}/notes/inside.md and .dockazor/context/flow/{run}/notes/outside.md. Settle contradictions by checking the source. Where a small experiment would decide it, run one in a temporary folder outside the worktree. Write .dockazor/context/flow/{run}/notes/answer.md with one recommendation, why it wins, what it costs, the runner-up, how sure you are and what would change your mind. Change no tracked files.
+
+## Challenge it
+id: challenge
+agent: any
+level: ask
+brief:
+    Argue against .dockazor/context/flow/{run}/notes/answer.md. Open the sources behind the claims that decide it, repeat its experiment if there was one, and look for a stronger option it dismissed. Change no tracked files. If the answer holds, present it in chat: the recommendation first, then the reasons with their sources, the comparison, what is uncertain and the next step.
+way back: to recommend, at most 2
+when: a deciding claim is wrong or has no source, or the evidence supports another option better

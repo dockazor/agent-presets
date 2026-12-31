@@ -1,0 +1,36 @@
+dockazor-flow: 1
+version: 1
+
+# Fix a bug
+
+## Reproduce
+id: reproduce
+agent: any
+level: ask
+brief:
+    Trace the reported problem to a specific input and code path, and reduce it to the smallest local example. Write .dockazor/context/flow/{run}/notes/bug.md with the setup, the steps, the expected and actual result and the likely cause. Nobody is waiting to answer questions: take the most likely reading of the report and record it. If you cannot reproduce it, record what you tried and what evidence is missing. Change no tracked files.
+
+## Write a failing test
+id: test
+agent: any
+level: ask
+brief:
+    Run the example in .dockazor/context/flow/{run}/notes/bug.md yourself and compare it with the problem in the goal. Turn it into a test and check that it fails for the reported reason. Do not fix the bug. Add to .dockazor/context/flow/{run}/notes/bug.md how to run the test. If the problem could not be reproduced and nothing sensible is left to try, write no test, say so and let the run go on.
+way back: to reproduce, at most 2
+when: the example shows a different problem than the one reported, or an obvious way to reproduce it was not tried
+
+## Fix
+id: fix
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/bug.md and fix the cause, not the symptom, until its test passes. Do not weaken the test. Look for the same mistake nearby and fix it only where the cause is the same. Run the neighboring tests. If there is no failing test, change nothing and say why.
+
+## Verify
+id: verify
+agent: any
+level: ask
+brief:
+    Replay the case in .dockazor/context/flow/{run}/notes/bug.md on the final commit and try a nearby valid input. Check that the test was not weakened and that no error is hidden, and run the project's affected tests. Change no files. End with a report in chat: the cause, the fix, the proof and what was not checked. If nothing was changed, say what evidence is missing.
+way back: to fix, at most 3
+when: a fix was made and the problem remains, a nearby case breaks, or the test was weakened

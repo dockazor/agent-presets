@@ -1,0 +1,29 @@
+dockazor-flow: 1
+version: 1
+
+# Clean up old code
+
+## Capture behavior
+id: capture
+agent: any
+level: ask
+brief:
+    Work out what the code in the goal does today, who calls it and why its odd parts are there, using its history. Run its tests, and add tests for behavior that has none, including errors and side effects. Record today's behavior even where it looks wrong. Write .dockazor/context/flow/{run}/notes/cleanup.md with the callers, the commands and their results, suspected bugs and the simplifications you propose, in order. Do not change product code.
+
+## Clean up
+id: cleanup
+agent: any
+level: ask
+brief:
+    First check the safety net: break a few of the behaviors in .dockazor/context/flow/{run}/notes/cleanup.md in a temporary copy outside the worktree and see that a test fails for each. If one does not, change nothing and send it back. Then follow .dockazor/context/flow/{run}/notes/cleanup.md in small commits, each of which works. Remove duplication, unused code and needless layers. Keep public interfaces, saved data, order and errors as they are. Do not edit the tests that record today's behavior. Prove code is unused before deleting it. Leave suspected bugs for a separate fix.
+way back: to capture, at most 2
+when: breaking a behavior that callers rely on makes no test fail
+
+## Compare
+id: compare
+agent: any
+level: ask
+brief:
+    Compare behavior before and after the run with the commands in .dockazor/context/flow/{run}/notes/cleanup.md, and check the callers and one case outside the tests. Judge whether the code is really simpler. Change no files. End with a report in chat: what is simpler, what was removed, the proof that behavior is the same, the suspected bugs left alone and what was not checked.
+way back: to cleanup, at most 3
+when: behavior changed, a test was weakened, a caller broke or the code is not simpler

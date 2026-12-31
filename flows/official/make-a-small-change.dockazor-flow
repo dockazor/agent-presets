@@ -1,0 +1,20 @@
+dockazor-flow: 1
+version: 1
+
+# Make a small change
+
+## Make the change
+id: change
+agent: any
+level: ask
+brief:
+    Make the change the goal asks for and nothing else. Follow the code around it, and add or update a test when behavior changes. Run what proves it works. If the goal turns out to need a larger change, make none and explain what it would take.
+
+## Review
+id: review
+agent: any
+level: ask
+brief:
+    Compare the run's commits with the goal. Look for what is wrong, missing, risky or not asked for, and run the affected tests. Change no files. Name each problem with its file and line. End with a report in chat: what changed, what was checked and what was not. If no change was made because the goal is too large, repeat what it would take.
+way back: to change, at most 3
+when: a change was made and it is wrong, incomplete, risky or larger than the goal

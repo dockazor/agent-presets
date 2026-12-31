@@ -1,0 +1,20 @@
+dockazor-flow: 1
+version: 1
+
+# Write documentation
+
+## Write
+id: write
+agent: any
+level: ask
+brief:
+    Identify the reader, where they start and what they want to achieve. Check how it works in the code, not only in older docs. Update the page that already covers it, or add one where the project keeps docs. Give what is needed first, the steps, one small worked example, what the reader should see and how to recover from the likeliest error. Use safe example values. Change no code.
+
+## Follow the guide
+id: follow
+agent: any
+level: ask
+brief:
+    Be a first-time reader who knows only what the page says. Follow it in a temporary folder outside the project and compare what you see with what it promises. Skip steps that would publish, delete, pay or contact someone, and list them as not checked. Then check its links, its names against the product and the pages around it for contradictions. Change no files in the project. End with a report in chat: the pages changed, whether a new reader reaches the result and what was not checked.
+way back: to write, at most 3
+when: a step is missing, fails or can be read two ways, a link or name is wrong, or the result differs from the page

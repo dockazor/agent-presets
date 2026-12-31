@@ -1,0 +1,51 @@
+dockazor-flow: 1
+version: 1
+
+# Build a feature
+
+## Plan
+id: plan
+agent: any
+level: ask
+brief:
+    Follow the closest existing user journey through the code. Write .dockazor/context/flow/{run}/notes/plan.md with what changes for the user, what is left out, one success and one error example, the files to change, what is reused and how each example will be tested. List every decision that changes stored data or public behavior, with the choice you propose. The person approves this once and then leaves, so raise every question now. Summarize it in chat. Change no tracked files.
+
+## Approve the plan
+id: approve
+ask: Is this what you want built? After you approve, the flow finishes on its own.
+way back: to plan, at most 3
+
+## Write failing tests
+id: tests
+agent: any
+level: ask
+brief:
+    Write a test for each example in .dockazor/context/flow/{run}/notes/plan.md through the interface the plan names. Run them and check that each fails because the feature is missing, not because of a mistake in the test. Do not build the feature. Add to .dockazor/context/flow/{run}/notes/plan.md how to run them.
+
+## Build
+id: build
+agent: any
+level: ask
+brief:
+    Build what .dockazor/context/flow/{run}/notes/plan.md says until its tests pass, following the project's conventions. Do not weaken those tests; if one is wrong, correct it and explain why in .dockazor/context/flow/{run}/notes/plan.md. Update the help text and docs the change affects. If the plan proves wrong, stay inside what was approved and record what you did instead.
+
+## Review
+id: review
+brief:
+    Review the run's commits against .dockazor/context/flow/{run}/notes/plan.md. Change no files. For each problem give the input, what happens, what should happen, and the file and line.
+way back: to build, at most 3
+when: an approved example fails, a check fails because of this change, existing behavior breaks, or the change exceeds the plan
+
+### Behavior
+id: behavior
+agent: any
+level: ask
+brief:
+    Use the feature as a person would, on the success and the error path, and check that they can recover. Run the project's tests, type check, lint and build where they exist. End with a report in chat: what was built, how to try it, each check with its result, what was not checked and any choice made after the plan was approved.
+
+### Integration
+id: integration
+agent: any
+level: ask
+brief:
+    Follow each changed interface to everything that calls it. Check existing data, default settings, permissions and compatibility with how it worked before. Check that no approved test was weakened.

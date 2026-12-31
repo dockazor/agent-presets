@@ -1,0 +1,32 @@
+dockazor-flow: 1
+version: 1
+
+# Write a spec
+
+## Study the need
+id: study
+agent: any
+level: ask
+brief:
+    Read the goal and follow how the product handles this today. Write .dockazor/context/flow/{run}/notes/study.md with who has the problem, what they do now, the evidence for it, the parts of the product involved and the limits they set. Keep facts apart from assumptions; never invent users, quotes or numbers. In chat, state the problem in two sentences, then ask at most five questions that only the person can answer, each with the answer you suggest. If they sent answers back, add them to .dockazor/context/flow/{run}/notes/study.md. Change no tracked files.
+
+## Confirm the problem
+id: confirm
+ask: Is this the right problem? Approve to accept the suggested answers, or send back your own.
+way back: to study, at most 3
+
+## Write the spec
+id: write
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/study.md and write the spec where the project keeps specs, or in docs/specs/ if it has no place. Cover the problem, who it is for, the result they get, what is included, what is left out, the main journey, success and error examples, how to tell it worked, and what is still open. Describe behavior, not code. Keep it to about two pages. Record the file's path in .dockazor/context/flow/{run}/notes/study.md.
+
+## Challenge it
+id: challenge
+agent: any
+level: ask
+brief:
+    Read .dockazor/context/flow/{run}/notes/study.md and the spec it names. Take the side of the person with the problem: look for a smaller version that would serve them and for assumptions presented as facts. Then take the side of the person who builds it: check each claim about today's product in the code and look for missing errors and hidden costs. Change no files. Quote each line that has a problem and say what is needed; leave wording and taste alone. If the spec holds, give in chat its path, a three-sentence summary, what is left out and the riskiest assumption.
+way back: to write, at most 2
+when: the spec does not solve the problem, can be understood in two ways, or cannot work in this product
