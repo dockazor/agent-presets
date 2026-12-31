@@ -1,0 +1,24 @@
+name: Improve a flow or report a bug
+description: Flag a confusing brief, broken step, diagram issue, or validator bug
+title: "[Flow]: "
+labels: ["improvement"]
+body:
+  - type: input
+    id: flow
+    attributes:
+      label: Which flow or file?
+      placeholder: "e.g. flows/community/tdd-red-green-refactor.dockazor-flow"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What felt off or broke?
+      description: What happened when you read or ran it in Dockazor?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change (optional)
+      description: Feel free to propose clearer wording or a better step order.
