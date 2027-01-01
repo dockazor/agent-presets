@@ -2,7 +2,7 @@
 
 Thank you for sharing a flow with the Dockazor community. Every flow in this repository should be something an engineer genuinely runs on real repositories—clear, scoped, and free of fluff.
 
-## What makes a great `.dockazor-flow`
+## What makes a great flow file
 
 - **Distinct role per step:** Give each agent one clear job and explicit boundaries (for example, *read-only—leave tracked files unchanged*).
 - **Clean handoffs:** Pass notes between steps in `.dockazor/context/flow/{run}/notes/<name>.md` so artifacts stay out of the git diff. Give parallel (`###`) agents separate filenames.
@@ -14,7 +14,7 @@ Thank you for sharing a flow with the Dockazor community. Every flow in this rep
 ## How to add a flow
 
 1. Export your flow from Dockazor (**File → Export Flow…**) or write it following [SPEC.md](./SPEC.md).
-2. Save it under `flows/community/<kebab-case-name>.dockazor-flow`.
+2. Save it under `flows/community/<kebab-case-name>.md`.
 3. Generate the light & dark SVG diagrams and validate locally with Node 22+:
    ```sh
    node scripts/render-diagrams.mjs

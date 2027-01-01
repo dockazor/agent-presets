@@ -1,5 +1,5 @@
 name: Request a flow preset
-description: Suggest a new Dockazor Flow (.dockazor-flow) preset
+description: Suggest a new Dockazor Flow preset
 title: "[Preset request]: "
 labels: ["preset-request"]
 body:
@@ -11,7 +11,7 @@ body:
     id: task
     attributes:
       label: What engineering task should this flow handle?
-      description: Describe the repeatable flow you want as a `.dockazor-flow` file (e.g. upgrading a framework, reviewing migrations, triaging flaky tests).
+      description: Describe the repeatable flow you want as a flow file (`.md`) (e.g. upgrading a framework, reviewing migrations, triaging flaky tests).
       placeholder: "Example: Given a failing test, isolate the nondeterminism, fix it cleanly, and have a second agent verify."
     validations:
       required: true

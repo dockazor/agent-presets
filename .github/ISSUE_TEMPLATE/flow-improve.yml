@@ -11,7 +11,7 @@ body:
     id: flow
     attributes:
       label: Which flow file in this repo?
-      placeholder: "e.g. flows/community/tdd-red-green-refactor.dockazor-flow"
+      placeholder: "e.g. flows/community/tdd-red-green-refactor.md"
     validations:
       required: true
   - type: textarea

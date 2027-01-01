@@ -1,6 +1,6 @@
-# `.dockazor-flow` Format Specification (`dockazor-flow: 1`)
+# Dockazor Flow File Format Specification (`dockazor-flow: 1`)
 
-A `.dockazor-flow` file is a single UTF-8 (no BOM) plain-text file representing one portable [Dockazor](https://www.dockazor.com/flows/) flow. It is designed to be human-readable in any editor or GitHub diff, deterministic to serialize, and safe to share without accounts or external registries.
+A Dockazor flow file (`<name>.md`) is a single UTF-8 (no BOM) plain-text file representing one portable [Dockazor](https://www.dockazor.com/flows/) flow. It is designed to be human-readable in any editor or GitHub diff, deterministic to serialize, and safe to share without accounts or external registries.
 
 ## File structure
 
@@ -47,8 +47,8 @@ when: the plan is impossible against the current code
 ```
 
 - `agent:` — `any` (recommended for shared flows so each user chooses their preferred provider at run time) or a built-in Dockazor agent ID.
-- `level:` — MUST be `ask` in shared `.dockazor-flow` files. Permissions never elevate on import.
-- `account:` — NEVER permitted in shared `.dockazor-flow` files.
+- `level:` — MUST be `ask` in shared flow files. Permissions never elevate on import.
+- `account:` — NEVER permitted in shared flow files.
 - `brief:` — Optional multi-line block. Each line is indented with 4 spaces (empty lines between paragraphs remain empty). Maximum 20,000 characters per brief; maximum 1 MB for the whole file.
 - `way back:` + `when:` — Optional return edge to an earlier step (`to <id>, at most <1..99>`). `when:` is required when an agent step has a `way back:`.
 
@@ -117,7 +117,7 @@ way back: to build, at most 2
 
 ## Safety & portability rules
 
-Shared `.dockazor-flow` files are rejected on export and import if they contain:
+Shared flow files are rejected on export and import if they contain:
 - Credentials or secret-shaped tokens (private keys, bearer tokens, passwords in URLs, known API key prefixes).
 - Hidden/invisible Unicode control characters or stray carriage returns.
 - Account bindings or permission levels other than `ask`.

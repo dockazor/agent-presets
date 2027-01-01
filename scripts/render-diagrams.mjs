@@ -55,7 +55,7 @@ function walk(dir) {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const full = path.join(dir, entry.name);
 		if (entry.isDirectory()) out.push(...walk(full));
-		else if (entry.name.endsWith('.dockazor-flow')) out.push(full);
+		else if (entry.name.endsWith('.md')) out.push(full);
 	}
 	return out.sort();
 }
@@ -602,7 +602,7 @@ let stale = 0;
 let generated = 0;
 
 for (const file of flowFiles) {
-	const slug = path.basename(file, '.dockazor-flow');
+	const slug = path.basename(file, '.md');
 	const flow = parseFlowSimple(readFileSync(file, 'utf8'));
 	for (const theme of ['light', 'dark']) {
 		const target = path.join(outDir, `${slug}-${theme}.svg`);

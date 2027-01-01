@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Standalone validator for `.dockazor-flow` files in github.com/dockazor/agent-presets.
+// Standalone validator for flow files (`flows/**/*.md`) in github.com/dockazor/agent-presets.
 // Checks header, canonical structure, step IDs, way-back bounds/ordering,
 // forbidden fields, secret-like tokens, hidden Unicode characters, and file size.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -23,7 +23,7 @@ function walk(dir) {
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
 		const full = path.join(dir, entry.name);
 		if (entry.isDirectory()) out.push(...walk(full));
-		else if (entry.name.endsWith('.dockazor-flow')) out.push(full);
+		else if (entry.name.endsWith('.md')) out.push(full);
 	}
 	return out.sort();
 }
@@ -217,7 +217,7 @@ function validateFile(filePath) {
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const files = walk(path.join(root, 'flows'));
 if (files.length === 0) {
-	console.error('No .dockazor-flow files found.');
+	console.error('No flow files (.md) found.');
 	process.exit(1);
 }
 
